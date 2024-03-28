@@ -74,6 +74,7 @@ router.put('/api/users/:id/isadmin', verifyToken, verifyAdmin, user.updateIsAdmi
 // Routes avec vérification du token
 
 router.get('/api/users', verifyToken, user.getUsers);
+router.post('/api/password', verifyToken, user.updatePassword);
 
 // Routes sans vérification du token
 
