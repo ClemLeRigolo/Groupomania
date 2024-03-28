@@ -1,12 +1,68 @@
 const express = require('express')
 const router = express.Router()
+const userModel = require('../models/users.js')
 const user = require('../controllers/user.js')
+const jws = require('jws');
+require('mandatoryenv').load(['TOKENSECRET'])
+const { TOKENSECRET, SECRET } = process.env
 
-router.get('/api/users', user.getUsers)
-router.post('/api/users', user.newUser)
-router.put('/api/users/:id', user.updateUser)
-router.delete('/api/users/:id', user.deleteUser)
-router.post('/login', user.login)
-router.put('/api/users/:id/isadmin', user.updateIsAdmin)
+// Middleware de vérification du token
+function verifyToken(req, res, next) {
+    const token = req.headers['x-access-token'];
+    console.log(token);
 
-module.exports = router
+    if (!token) {
+        return res.status(401).json({ message: 'Token non fourni' });
+    }
+
+    // Vérification de la validité du token
+    if (!jws.verify(token, 'HS256', TOKENSECRET)) {
+        return res.status(401).json({ message: 'Token invalide' });
+    }
+
+    // Vérification de l'existence de l'utilisateur dans la base de données
+    const userEmail = jws.decode(token).payload;
+    userExistsInDatabase(userEmail).then((exists) => {
+        if (!exists) {
+            return res.status(401).json({ message: 'Utilisateur non trouvé' });
+        }
+        // Si toutes les vérifications sont réussies, passez au prochain middleware
+        next();
+    });
+
+
+}
+  
+// Fonction pour vérifier l'existence de l'utilisateur dans la base de données
+async function userExistsInDatabase(userEmail) {
+// Code pour vérifier l'existence de l'utilisateur dans la base de données
+// Retourne true si l'utilisateur avec userEmail existe, sinon false
+    try {
+    const user = await userModel.findOne({ where: { email: userEmail } });
+    if (user) {
+        console.log('Utilisateur trouvé dans la base de données:', user);
+        return true; // L'utilisateur existe
+    } else {
+        console.log('Utilisateur non trouvé dans la base de données');
+        return false; // L'utilisateur n'existe pas
+    }
+    } catch (error) {
+        console.error('Erreur lors de la recherche de l\'utilisateur dans la base de données :', error);
+        return false; // Gestion de l'erreur, l'utilisateur est considéré comme inexistant
+    }
+}
+  
+// Routes avec vérification du token
+
+router.get('/api/users', verifyToken, user.getUsers);
+router.put('/api/users/:id', verifyToken, user.updateUser);
+router.delete('/api/users/:id', verifyToken, user.deleteUser);
+router.put('/api/users/:id/isadmin', verifyToken, user.updateIsAdmin);
+
+// Routes sans vérification du token
+
+router.post('/login', user.login); 
+router.post('/api/users', user.newUser);
+
+
+module.exports = router;

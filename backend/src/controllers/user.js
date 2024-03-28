@@ -32,6 +32,7 @@ module.exports = {
     // #swagger.tags = ['Users']
     // #swagger.summary = 'New User'
     // #swagger.parameters['obj'] = { in: 'body', description:'Name and email', schema: { $name: 'John Doe', $email: 'John.Doe@acme.com', $password: '1m02P@SsF0rt!'}}
+    console.log(req.body)
     if (!has(req.body, ['name', 'email', 'password'])) throw new CodeError('You must specify the name and email', status.BAD_REQUEST)
     const { name, email, password } = req.body
     console.log(req.body)
