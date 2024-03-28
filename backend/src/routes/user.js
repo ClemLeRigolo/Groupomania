@@ -65,12 +65,16 @@ async function userExistsInDatabase(userEmail) {
     }
 }
   
-// Routes avec vérification du token
+// Routes avec vérification du token & admin
 
-router.get('/api/users', verifyToken, user.getUsers);
 router.put('/api/users/:id', verifyToken, verifyAdmin, user.updateUser);
 router.delete('/api/users/:id', verifyToken, verifyAdmin, user.deleteUser);
 router.put('/api/users/:id/isadmin', verifyToken, verifyAdmin, user.updateIsAdmin);
+
+// Routes avec vérification du token
+
+router.get('/api/users', verifyToken, user.getUsers);
+router.post('/api/password', verifyToken, user.updatePassword);
 
 // Routes sans vérification du token
 

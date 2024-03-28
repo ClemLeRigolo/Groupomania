@@ -11,6 +11,16 @@ function validPassword (password) {
   return /^(?=.*[\d])(?=.*[A-Z])(?=.*[a-z])(?=.*[!@#$%^&*])[\w!@#$%^&*]{8,}$/.test(password)
 }
 
+async function getConnectedUserId(req, res) {
+  // #swagger.tags = ['Users']
+  // #swagger.summary = 'Get the id of the connected user'
+  const token = req.headers['x-access-token']
+  const { payload } = jws.decode(token)
+  const user = await userModel.findOne({ where: { email: payload } })
+  //res.json({ status: true, message: 'Returning user id', data: user.id })
+  return user.id
+}
+
 module.exports = {
   async login (req, res) {
     // #swagger.tags = ['Users']
@@ -41,14 +51,12 @@ module.exports = {
     res.json({ status: true, message: 'User Added' })
   },
   async getUsers (req, res) {
-    // TODO : verify if the token is valid...
     // #swagger.tags = ['Users']
     // #swagger.summary = 'Get All users'
     const data = await userModel.findAll({ attributes: ['id', 'name', 'email', 'isAdmin'] })
     res.json({ status: true, message: 'Returning users', data })
   },
   async updateUser (req, res) {
-    // TODO : verify if the token is valid and correspond to an admin
     // #swagger.tags = ['Users']
     // #swagger.summary = 'Mettre à jour les informations de l utilisateur (réservé à un utilisateur administrateur)'
     // #swagger.parameters['obj'] = { in: 'body', schema: { $name: 'John Doe', $email: 'John.Doe@acme.com', $password: '1m02P@SsF0rt!' }}
@@ -67,7 +75,6 @@ module.exports = {
     res.json({ status: true, message: 'User updated' })
   },
   async deleteUser (req, res) {
-    // TODO : verify if the token is valid and correspond to an admin
     // #swagger.tags = ['Users']
     // #swagger.summary = 'Delete User'
     if (!has(req.params, 'id')) throw new CodeError('You must specify the id', status.BAD_REQUEST)
@@ -75,9 +82,7 @@ module.exports = {
     await userModel.destroy({ where: { id } })
     res.json({ status: true, message: 'User deleted' })
   },
-  async updateIsAdmin(req, res) {
-    // TODO : Vérifier si le jeton est valide et correspond à un administrateur
-  
+  async updateIsAdmin(req, res) {  
     // #swagger.tags = ['Users']
     // #swagger.summary = "Mettre à jour la propriété isAdmin d'un utilisateur"
     // #swagger.parameters['id'] = { in: 'path', description: "ID de l'utilisateur", required: true }
@@ -93,4 +98,31 @@ module.exports = {
     await userModel.update({ isAdmin }, { where: { id } });
     res.json({ status: true, message: 'Propriété isAdmin mise à jour avec succès' });
   },
+  async updatePassword(req, res) {
+    // #swagger.tags = ['Users']
+    // #swagger.summary = 'Mettre à jour le mot de passe de l utilisateur'
+    // #swagger.parameters['obj'] = { in: 'body', schema: { $password: '1m02P@SsF0rt!' }}
+  
+    try {
+      const { password } = req.body;
+  
+      // Obtenir l'ID de l'utilisateur connecté
+      const connectedUserId = await getConnectedUserId(req, res);
+  
+      // Mettre à jour le mot de passe de l'utilisateur avec l'ID correspondant
+      const user = await userModel.findByPk(connectedUserId);
+      if (!user) {
+        return res.status(404).json({ status: false, message: 'Utilisateur non trouvé' });
+      }
+  
+      // Mettre à jour le mot de passe de l'utilisateur
+      user.passhash = await bcrypt.hash(password, 2);
+      await user.save();
+  
+      res.json({ status: true, message: 'Mot de passe mis à jour avec succès' });
+    } catch (error) {
+      console.error('Erreur lors de la mise à jour du mot de passe :', error);
+      res.status(500).json({ status: false, message: 'Erreur lors de la mise à jour du mot de passe' });
+    }
+  }
 }

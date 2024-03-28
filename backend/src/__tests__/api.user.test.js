@@ -28,20 +28,6 @@ test('Test if en user can create an account and log in', async () => {
   expect(response.body).toHaveProperty('token')
 })
 
-test('Test if an user can update his password', async () => {
-  let response = await request(app)
-    .post('/login')
-    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
-  response = await request(app)
-    .put('/api/users/2')
-    .set('x-access-token', response.body.token)
-    .send({ password: '1m02P@SsF0rt!2' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body.message).toBe('User updated')
-})
-
 test('Test if an user cant update his email', async () => {
   let response = await request(app)
     .post('/login')
@@ -54,6 +40,20 @@ test('Test if an user cant update his email', async () => {
     .send({ email: 'john.new.doe@grenoble-inp.org' })
   expect(response.statusCode).toBe(403)
   expect(response.body.message).toBe('Accès refusé')
+})
+
+test('Test if an user can update his password', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
+  expect(response.statusCode).toBe(200)
+  expect(response.body).toHaveProperty('token')
+  response = await request(app)
+    .post('/api/password')
+    .set('x-access-token', response.body.token)
+    .send({ password: '1m02P@SsF0rt!2' })
+  expect(response.statusCode).toBe(200)
+  expect(response.body.message).toBe('Mot de passe mis à jour avec succès')
 })
 
 test('Test if an admin can update an user', async () => {
