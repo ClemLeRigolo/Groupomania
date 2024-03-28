@@ -178,6 +178,43 @@
           }
         }
       }
+    },
+    "/api/users/{id}/isadmin": {
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Mettre à jour la propriété isAdmin d'un utilisateur",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "in": {
+                  "example": "any"
+                },
+                "schema": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   }
 }
