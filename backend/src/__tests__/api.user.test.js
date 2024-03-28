@@ -14,3 +14,16 @@ test('Test if user can log in and list users', async () => {
   expect(response.body.message).toBe('Returning users')
   expect(response.body.data.length).toBeGreaterThan(0)
 })
+
+test('Test if en user can create an account and log in', async () => {
+  let response = await request(app)
+    .post('/api/users')
+    .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
+  expect(response.statusCode).toBe(200)
+  expect(response.body.message).toBe('User Added')
+  response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
+  expect(response.statusCode).toBe(200)
+  expect(response.body).toHaveProperty('token')
+})
