@@ -28,7 +28,7 @@ module.exports = {
     }
     res.status(status.FORBIDDEN).json({ status: false, message: 'Wrong email/password' })
   },
-  async newUser (req, res) {
+  async newUser(req, res) {
     // #swagger.tags = ['Users']
     // #swagger.summary = 'New User'
     // #swagger.parameters['obj'] = { in: 'body', description:'Name and email', schema: { $name: 'John Doe', $email: 'John.Doe@acme.com', $password: '1m02P@SsF0rt!'}}
@@ -36,14 +36,14 @@ module.exports = {
     const { name, email, password } = req.body
     console.log(req.body)
     if (!validPassword(password)) throw new CodeError('Weak password!', status.BAD_REQUEST)
-    await userModel.create({ name, email, passhash: await bcrypt.hash(password, 2) })
+    await userModel.create({ name, email, passhash: await bcrypt.hash(password, 2), isAdmin: false }) // Set isAdmin to false when creating a new user
     res.json({ status: true, message: 'User Added' })
   },
   async getUsers (req, res) {
     // TODO : verify if the token is valid...
     // #swagger.tags = ['Users']
     // #swagger.summary = 'Get All users'
-    const data = await userModel.findAll({ attributes: ['id', 'name', 'email'] })
+    const data = await userModel.findAll({ attributes: ['id', 'name', 'email', 'isAdmin'] })
     res.json({ status: true, message: 'Returning users', data })
   },
   async updateUser (req, res) {
@@ -73,5 +73,23 @@ module.exports = {
     const { id } = req.params
     await userModel.destroy({ where: { id } })
     res.json({ status: true, message: 'User deleted' })
-  }
+  },
+  async updateIsAdmin(req, res) {
+    // TODO : Vérifier si le jeton est valide et correspond à un administrateur
+  
+    // #swagger.tags = ['Users']
+    // #swagger.summary = "Mettre à jour la propriété isAdmin d'un utilisateur"
+    // #swagger.parameters['id'] = { in: 'path', description: "ID de l'utilisateur", required: true }
+    // #swagger.parameters['obj'] = { in: 'body', schema: { $isAdmin: true } }
+  
+    const { id } = req.params;
+    const { isAdmin } = req.body;
+    console.log(isAdmin)
+    if (typeof isAdmin !== 'boolean') {
+      throw new CodeError('La propriété isAdmin doit être un booléen', status.BAD_REQUEST);
+    }
+  
+    await userModel.update({ isAdmin }, { where: { id } });
+    res.json({ status: true, message: 'Propriété isAdmin mise à jour avec succès' });
+  },
 }
