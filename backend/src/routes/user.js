@@ -32,6 +32,19 @@ function verifyToken(req, res, next) {
 
 
 }
+
+//Middleware de vérification du rôle admin
+function verifyAdmin(req, res, next) {
+    const token = req.headers['x-access-token'];
+    const userEmail = jws.decode(token).payload;
+    userModel.findOne({ where: { email: userEmail } }).then((user) => {
+        if (user.isAdmin) {
+            next();
+        } else {
+            return res.status(403).json({ message: 'Accès refusé' });
+        }
+    });
+}
   
 // Fonction pour vérifier l'existence de l'utilisateur dans la base de données
 async function userExistsInDatabase(userEmail) {
@@ -55,9 +68,9 @@ async function userExistsInDatabase(userEmail) {
 // Routes avec vérification du token
 
 router.get('/api/users', verifyToken, user.getUsers);
-router.put('/api/users/:id', verifyToken, user.updateUser);
-router.delete('/api/users/:id', verifyToken, user.deleteUser);
-router.put('/api/users/:id/isadmin', verifyToken, user.updateIsAdmin);
+router.put('/api/users/:id', verifyToken, verifyAdmin, user.updateUser);
+router.delete('/api/users/:id', verifyToken, verifyAdmin, user.deleteUser);
+router.put('/api/users/:id/isadmin', verifyToken, verifyAdmin, user.updateIsAdmin);
 
 // Routes sans vérification du token
 
