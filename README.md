@@ -4,6 +4,32 @@ author:
 - A compléter avec vos noms
 --- 
 
+## Partie Backend
+
+```javascript
+fetch('<BACKEND>/login', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    // Ajoutez les données nécessaires pour la requête de connexion, par exemple :
+    username: 'your_username',
+    password: 'your_password'
+  })
+})
+  .then(response => response.json())
+  .then(data => {
+    // Le token d'accès est disponible dans la réponse
+    const accessToken = data.accessToken;
+    // Utilisez le token d'accès selon vos besoins
+    // ...
+  })
+  .catch(error => {
+    console.error('Erreur lors de la récupération du token d\'accès:', error);
+  });
+  ```
+
 ## Cahier des charges
 
 Ici vous décrivez les fonctionnalités souhaitées et celles effectivement mises en oeuvre. Avec un diagramme UML des cas d'usage et des maquettes des vues souhaitées et des captures d'écran de ce qui a été réalisé.
