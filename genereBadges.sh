@@ -1,10 +1,10 @@
 #!/bin/bash
-LAST_LINE=$(tail -n 1 lintes_report.txt)
+LAST_LINE=$(tail -n 2 lintes_report.txt | head -n 1)
 
-# Utilisation d'une expression régulière pour extraire le nombre d'erreurs et de warnings
-if [[ $LAST_LINE =~ ([0-9]+) \w+ \(([0-9]+) errors, ([0-9]+) warnings\) ]]; then
-  NBERR=${BASH_REMATCH[2]}
-  NBWARN=${BASH_REMATCH[3]}
+# Utilisation de grep avec des expressions régulières pour extraire le nombre d'erreurs et de warnings
+if echo "$LAST_LINE" | grep -E -q "([0-9]+) errors, ([0-9]+) warnings"; then
+  NBERR=$(echo "$LAST_LINE" | grep -E -o "([0-9]+) errors, ([0-9]+) warnings" | cut -d " " -f 1)
+  NBWARN=$(echo "$LAST_LINE" | grep -E -o "([0-9]+) errors, ([0-9]+) warnings" | cut -d " " -f 3)
 else
   NBERR=0
   NBWARN=0
@@ -18,15 +18,25 @@ elif [[ $NBWARN -gt 0 ]]; then
 fi
 anybadge -o -l "LINT" -v "$NBERR erreurs $NBWARN warnings" -c "$color" -f "lint.svg"
 
-PASSED=$(grep -c "passed" test_report.txt)
-TOTAL=$(grep -c "test" test_report.txt)
+TEST_REPORT="test_report.txt"
 
-if [[ $PASSED -eq $TOTAL ]]; then
-  LABEL="Tests Passed"
-  COLOR="brightgreen"
+# Extraction des informations pertinentes à partir de la fin du fichier de rapport de tests
+LAST_LINES=$(tail -n 6 $TEST_REPORT)
+
+# Utilisation de grep avec des expressions régulières pour extraire les valeurs
+if [[ $LAST_LINES =~ Tests:\ +([0-9]+)\ passed,\ ([0-9]+)\ total ]]; then
+  TESTS_PASSED=${BASH_REMATCH[1]}
+  TESTS_TOTAL=${BASH_REMATCH[2]}
 else
-  LABEL="Tests Failed"
-  COLOR="red"
+  TESTS_PASSED=0
+  TESTS_TOTAL=0
 fi
 
-anybadge -l "$LABEL" -v "$PASSED/$TOTAL" -c "$COLOR" -f "test.svg"
+# Détermination de la couleur du badge en fonction des résultats des tests
+color="green"
+if [[ $TESTS_PASSED -lt $TESTS_TOTAL ]]; then
+  color="red"
+fi
+
+# Génération du badge SVG
+anybadge -o -l "Test Backend" -v "$TESTS_PASSED / $TESTS_TOTAL" -c "$color" -f "test.svg"
