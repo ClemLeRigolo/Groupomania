@@ -17,16 +17,3 @@ elif [[ $NBWARN -gt 0 ]]; then
   color="orange"
 fi
 anybadge -o -l "LINT" -v "$NBERR erreurs $NBWARN warnings" -c "$color" -f "lint.svg"
-
-PASSED=$(grep -c "passed" test_report.txt)
-TOTAL=$(grep -c "test" test_report.txt)
-
-if [[ $PASSED -eq $TOTAL ]]; then
-  LABEL="Tests Passed"
-  COLOR="brightgreen"
-else
-  LABEL="Tests Failed"
-  COLOR="red"
-fi
-
-anybadge -l "$LABEL" -v "$PASSED/$TOTAL" -c "$COLOR" -f "test.svg"
