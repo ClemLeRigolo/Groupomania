@@ -1,0 +1,117 @@
+const status = require('http-status');
+const groupModel = require('../models/groups.js');
+const userModel = require('../models/users.js')
+const has = require('has-keys');
+const CodeError = require('../util/CodeError.js');
+const jws = require('jws');
+const {getConnectedUserId} = require('./helpers.js')
+
+
+module.exports = {
+  async listUserGroups(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'List user groups'
+    const userId = await getConnectedUserId(req, res);
+
+    const groups = await groupModel.findAll({
+      where: { ownerId: userId },
+      attributes: ['id', 'name'],
+    });
+    res.json({ status: true, message: 'Returning user groups', data: groups });
+  },
+
+  async createGroup(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'Create a new group'
+    // #swagger.parameters['obj'] = { in: 'body', schema: { $name: 'Group Name' }}
+
+    if (!has(req.body, 'name')) {
+      throw new CodeError('You must specify the name', status.BAD_REQUEST);
+    }
+
+    const { name } = req.body;
+
+    const userId = await getConnectedUserId(req, res);
+
+    await groupModel.create({ name, ownerId: userId });
+    res.json({ status: true, message: 'Group Created' });
+  },
+
+  async listGroupMembers(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'List group members'
+    // #swagger.parameters['gid'] = { in: 'path', description: "Group ID", required: true }
+
+    const { gid } = req.params;
+    const group = await groupModel.findByPk(gid);
+
+    if (!group) {
+      throw new CodeError('Group not found', status.NOT_FOUND);
+    }
+
+    const members = await group.getUsers({ attributes: ['id', 'name', 'email'] });
+    res.json({ status: true, message: 'Returning group members', data: members });
+  },
+
+  async addUserToGroup(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'Add user to group'
+    // #swagger.parameters['gid'] = { in: 'path', description: "Group ID", required: true }
+    // #swagger.parameters['uid'] = { in: 'path', description: "User ID", required: true }
+
+    const { gid, uid } = req.params;
+    const group = await groupModel.findByPk(gid);
+
+    if (!group) {
+      throw new CodeError('Group not found', status.NOT_FOUND);
+    }
+
+    const user = await userModel.findByPk(uid);
+
+    if (!user) {
+      throw new CodeError('User not found', status.NOT_FOUND);
+    }
+
+    await group.addUser(user);
+    res.json({ status: true, message: 'User added to group' });
+  },
+
+  async removeUserFromGroup(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'Remove user from group'
+    // #swagger.parameters['gid'] = { in: 'path', description: "Group ID", required: true }
+    // #swagger.parameters['uid'] = { in: 'path', description: "User ID", required: true }
+
+    const { gid, uid } = req.params;
+    const group = await groupModel.findByPk(gid);
+
+    if (!group) {
+      throw new CodeError('Group not found', status.NOT_FOUND);
+    }
+
+    const user = await userModel.findByPk(uid);
+
+    if (!user) {
+      throw new CodeError('User not found', status.NOT_FOUND);
+    }
+
+    await group.removeUser(user);
+    res.json({ status: true, message: 'User removed from group' });
+  },
+
+  async listMemberGroups(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'List member groups'
+    const userId = await getConnectedUserId(req, res);
+    const groups = await groupModel.findAll({
+      include: [
+        {
+          model: userModel,
+          where: { id: userId },
+        },
+      ],
+      attributes: ['id', 'name'],
+    });
+    res.json({ status: true, message: 'Returning member groups', data: groups });
+  }
+};
