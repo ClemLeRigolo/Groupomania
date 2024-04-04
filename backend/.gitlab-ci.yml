@@ -19,13 +19,15 @@ lint-js:
 
 badges:
   stage: deploy
+  tags:
+    - docker
+  image: python
   script:
-    - ./genereBadges.sh # Script de génération des badges
-  dependencies:         # Les badges sont générés à partir des rapports s'ils sont disponibles
+    - pip install anybadge
+    - bash genereBadges.sh
+  dependencies:
     - lint-js
   artifacts:
     paths:
-      - badge_test.svg  # Ces fichiers sont générés par le script genereBadges.sh
-      - badge_lint.svg  # et  mis à disposition pour mise en évidence sur la page du dépôt
-  when: always          # Et quoiqu'il arrive la génération des badges devra se faire.
-                        # Le script de génération de badge doit tenir compte du fait de disposer ou non des rapports 
+      - badge_lint.svg
+  when: always
