@@ -44,6 +44,6 @@ badges:
     - test-backend
   artifacts:
     paths:
-      - lint.svg
-      - test.svg
+      - "lint.svg"
+      - "test.svg"
   when: always
