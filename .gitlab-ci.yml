@@ -25,7 +25,7 @@ test-backend:
   script:
     - cd backend
     - npm install
-    - npm run test > ../test_report.txt
+    - npm run test 2>&1 | tee ../test_report.txt
   artifacts:
     when: always
     paths:
