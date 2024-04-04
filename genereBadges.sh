@@ -1,10 +1,13 @@
 #!/bin/bash
-
-# Génère un badge pour le rapport de lint JavaScript (ESLint)
-js_lint_status=$(grep -cE '\berror\b' lintes_report.txt)
-if [[ $js_lint_status -eq 0 ]]; then
-  js_lint_color="green"
-else
-  js_lint_color="red"
+NBERR=$(grep -e "^ERROR" lintes_report.txt | wc -l)
+NBWARN=$(grep -e "^WARNING" lintes_report.txt | wc -l)
+color="green"
+if [[ $NBERR > 0 ]]
+then 
+  color="red"
+  else if [[ $NBWARN > 0 ]]
+  then 
+    color="orange"
+  fi
 fi
-anybadge -l JavaScript -v $js_lint_status -f lintes_report.svg --label-bg $js_lint_color
+anybadge -o -l "LINT" -v "$NBERR $NBWARN" -c "$color" -f "lint.svg"
