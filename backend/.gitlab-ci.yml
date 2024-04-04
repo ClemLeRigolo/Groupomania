@@ -22,9 +22,7 @@ badges:
   script:
     - ./genereBadges.sh # Script de génération des badges
   dependencies:         # Les badges sont générés à partir des rapports s'ils sont disponibles
-    - test-e2e
     - lint-js
-    - lint-html-css
   artifacts:
     paths:
       - badge_test.svg  # Ces fichiers sont générés par le script genereBadges.sh
