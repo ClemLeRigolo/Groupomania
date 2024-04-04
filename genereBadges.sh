@@ -40,3 +40,25 @@ fi
 
 # Génération du badge SVG
 anybadge -o -l "Test Backend" -v "$TESTS_PASSED / $TESTS_TOTAL" -c "$color" -f "test.svg"
+
+COVERAGE_REPORT="test_report.txt"
+
+# Recherche du tableau de couverture de code dans le rapport
+COVERAGE_TABLE=$(grep -E -A 100 "File\ +\|\ +% Stmts\ +\|\ +% Branch\ +\|\ +% Funcs\ +\|\ +% Lines\ +\|\ +Uncovered Line #s" $COVERAGE_REPORT)
+
+# Extraction de la couverture de code globale
+if [[ $COVERAGE_TABLE =~ All\ files\ *\|\ *([0-9.]+) ]]; then
+  CODE_COVERAGE=${BASH_REMATCH[1]}
+else
+  CODE_COVERAGE=0
+fi
+
+# Détermination de la couleur du badge en fonction de la couverture de code
+coverage_color="green"
+if [[ $(echo "$CODE_COVERAGE < 80" | bc) -eq 1 ]]; then
+  coverage_color="red"
+elif [[ $(echo "$CODE_COVERAGE < 90" | bc) -eq 1 ]]; then
+  coverage_color="orange"
+fi
+
+anybadge -o -l "Coverage backend" -v "$CODE_COVERAGE%" -c "$coverage_color" -f "coverage.svg"

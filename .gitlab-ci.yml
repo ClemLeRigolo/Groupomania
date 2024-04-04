@@ -46,6 +46,7 @@ badges:
     paths:
       - "lint.svg"
       - "test.svg"
+      - "coverage.svg"
   when: always
 
 
