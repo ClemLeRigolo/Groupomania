@@ -1,72 +1,33 @@
-stages:
-  - lint
-  - build
-  - test
-  - deploy
+stages:                 # Les étapes associées au projet.
+  - lint                # Pour la vérification statique du code 
+  - build               # fabrication de l'application
+  - test                # Test de l'application
+  - deploy              # Deploiement
 
-# lint-html-css:
-#   stage: lint
-#   tags:
-#     - docker
-#   image: node
-#   script:
-#     - npm install htmlhint stylelint stylelint-config-standard
-#     - npx htmlhint --config .htmlhint.rc *.html > linthtml_report.txt
-#     - npx stylelint *.css > lintcss_report.txt
-#   artifacts:
-#     when: always
-#     paths:
-#       - linthtml_report.txt
-#       - lintcss_report.txt
-
-lint-js:
-  stage: lint
+lint-js:                # Vérification de la qualité du code javascript
+  stage: lint           # Dans l'étape lint (s'exécutera en parallèle de lint-html-css)
   tags:
     - docker
   image: node
   script:
     - npm install eslint
-    - npx eslint --quiet backend/src/*.js > lintes_report.txt
-  artifacts:
-    when: always
+    - npx eslint *.js > lintes_report.txt
+  artifacts:            # Le rapport sera disponible pour d'autres jobs
+    when: always        # l’artefact est rendu disponible même s’il y a des erreurs
     paths:
       - lintes_report.txt
 
-pages:
-  stage: deploy
-  script:
-    - mkdir -p public
-    - cp *.html public/
-    - cp *.css public/
-    - cp *.js public/
-  artifacts:
-    paths:
-      - public
-
 badges:
   stage: deploy
-  tags:
-    - docker
-  image: python
   script:
-    - pip install anybadge
-    - bash genereBadges.sh
-  dependencies:
+    - ./genereBadges.sh # Script de génération des badges
+  dependencies:         # Les badges sont générés à partir des rapports s'ils sont disponibles
+    - test-e2e
     - lint-js
-#    - lint-html-css
+    - lint-html-css
   artifacts:
     paths:
-      - badge_lint.svg
-  when: always
-
-integration-test:
-  stage: test
-  tags:
-    - docker
-  image: cypress/base:16.18.1
-  script:
-    - npm install
-    - ./node_modules/.bin/serve &
-    - npx cypress run
-  after_script:
-    - killall node
+      - badge_test.svg  # Ces fichiers sont générés par le script genereBadges.sh
+      - badge_lint.svg  # et  mis à disposition pour mise en évidence sur la page du dépôt
+  when: always          # Et quoiqu'il arrive la génération des badges devra se faire.
+                        # Le script de génération de badge doit tenir compte du fait de disposer ou non des rapports 
