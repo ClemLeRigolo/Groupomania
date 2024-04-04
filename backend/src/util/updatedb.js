@@ -8,21 +8,21 @@ const groupModel = require('../models/groups.js');
   await require('../models/database.js').sync({ force: true });
   console.log('Base de données créée.');
   // Initialise la base avec quelques données
-  let passhash = await bcrypt.hash('123456', 2)
-  console.log(passhash)
+  let passhash = await bcrypt.hash('123456', 2);
+  console.log(passhash);
   await userModel.create({
     name: 'Sebastien Viardot', email: 'Sebastien.Viardot@grenoble-inp.fr', passhash, isAdmin: true
-  })
+  });
 
-  passhash = await bcrypt.hash('Azerty1234!', 2)
-  console.log(passhash)
+  passhash = await bcrypt.hash('Azerty1234!', 2);
+  console.log(passhash);
   await userModel.create({
     name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: true
-  })
+  });
 
   // Ajouter ici le code permettant d'initialiser par défaut la base de donnée
-  await groupModel.create({ name: 'Groupe'})
-  await groupModel.create({ name: 'Group'})
+  await groupModel.create({ name: 'Groupe'});
+  await groupModel.create({ name: 'Group'});
 
-  console.log('Base de données initialisée.')
-})()
+  console.log('Base de données initialisée.');
+})();

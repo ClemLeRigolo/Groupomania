@@ -1,10 +1,10 @@
 const status = require('http-status');
 const groupModel = require('../models/groups.js');
-const userModel = require('../models/users.js')
+const userModel = require('../models/users.js');
 const has = require('has-keys');
 const CodeError = require('../util/CodeError.js');
 const jws = require('jws');
-const {getConnectedUserId} = require('./helpers.js')
+const {getConnectedUserId} = require('./helpers.js');
 
 
 module.exports = {

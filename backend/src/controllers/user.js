@@ -1,12 +1,12 @@
-const status = require('http-status')
-const userModel = require('../models/users.js')
-const has = require('has-keys')
-const CodeError = require('../util/CodeError.js')
-const bcrypt = require('bcrypt')
-const jws = require('jws')
-require('mandatoryenv').load(['TOKENSECRET'])
-const { TOKENSECRET } = process.env
-const {getConnectedUserId} = require('./helpers.js')
+const status = require('http-status');
+const userModel = require('../models/users.js');
+const has = require('has-keys');
+const CodeError = require('../util/CodeError.js');
+const bcrypt = require('bcrypt');
+const jws = require('jws');
+require('mandatoryenv').load(['TOKENSECRET']);
+const { TOKENSECRET } = process.env;
+const {getConnectedUserId} = require('./helpers.js');
 
 
 function validPassword (password) {

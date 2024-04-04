@@ -1,6 +1,6 @@
-const express = require('express')
-const router = express.Router()
-const user = require('../controllers/user.js')
+const express = require('express');
+const router = express.Router();
+const user = require('../controllers/user.js');
 
 const { verifyToken, verifyAdmin } = require('./auth');
   
