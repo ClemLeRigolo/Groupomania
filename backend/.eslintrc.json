@@ -1,0 +1,23 @@
+{
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 12
+  },
+  "extends": [
+    "eslint:recommended"
+  ],
+  "rules": {
+    "semi": ["error", "always"],                    // Utiliser des points-virgules obligatoires
+    "quotes": ["error", "single"],                   // Utiliser des guillemets simples pour les chaînes de caractères
+    "indent": ["error", 2],                          // Utiliser une indentation de 2 espaces
+    "no-console": "warn",                            // Avertissement pour l'utilisation de console.log()
+    "no-unused-vars": "warn"                         // Avertissement pour les variables non utilisées
+  },
+  "globals": {
+    "getDefinition": "writable"
+  }
+
+}
