@@ -4,54 +4,69 @@ stages:
   - test
   - deploy
 
-lint:
+lint-html-css:
   stage: lint
-  only:
-    - main
-  image: node:16-alpine
+  tags:
+    - docker
+  image: node
+  script:
+    - npm install htmlhint stylelint stylelint-config-standard
+    - npx htmlhint --config .htmlhint.rc *.html > linthtml_report.txt
+    - npx stylelint *.css > lintcss_report.txt
+  artifacts:
+    when: always
+    paths:
+      - linthtml_report.txt
+      - lintcss_report.txt
+
+lint-js:
+  stage: lint
+  tags:
+    - docker
+  image: node
+  script:
+    - npm install eslint
+    - npx eslint --quiet *.js > lintes_report.txt
+  artifacts:
+    when: always
+    paths:
+      - lintes_report.txt
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp *.html public/
+    - cp *.css public/
+    - cp *.js public/
+  artifacts:
+    paths:
+      - public
+
+badges:
+  stage: deploy
+  tags:
+    - docker
+  image: python
+  script:
+    - pip install anybadge
+    - bash genereBadges.sh
+  dependencies:
+    - lint-js
+    - lint-html-css
+  artifacts:
+    paths:
+      - badge_lint.svg
+  when: always
+
+integration-test:
+  stage: test
+  tags:
+    - docker
+  image: cypress/base:16.18.1
   script:
     - npm install
-    - npm run lint
-
-test:
-  stage: test
-  only:
-    - main
-  image: node:16-alpine  
-  script:
-    - npm install 
-    - npm test
-
-build:
-  stage: build
-  image: docker:latest
-  script:
-    - docker build -t $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG .
-
-deploy-dev:
-  stage: deploy
-  image: docker:stable
-  variables:
-    DOCKER_IMAGE: $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG
-  script:
-    - scalingo --app $SCALINGO_APP_NAME docker-push $DOCKER_IMAGE
-    - scalingo --app $SCALINGO_APP_NAME deploy $DOCKER_IMAGE
-  environment:
-    name: dev
-  only:
-    - main
-  except:
-    - master
-
-deploy-prod:
-  stage: deploy
-  image: docker:stable
-  variables:
-    DOCKER_IMAGE: $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG
-  script:  
-    - scalingo --app $SCALINGO_PROD_APP docker-push $DOCKER_IMAGE
-    - scalingo --app $SCALINGO_PROD_APP deploy $DOCKER_IMAGE
-  environment:
-    name: prod
-  only:
-    - master
+    - ./node_modules/.bin/serve &
+    - npx cypress run
+  after_script:
+    - killall node
