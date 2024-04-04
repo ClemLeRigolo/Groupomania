@@ -68,6 +68,32 @@ async function userExistsInDatabase(userEmail) {
   }
 }
 
+//Middleware de vérification de la propriété d'un groupe
+async function verifyGroupOwner(req, res, next) {
+  const token = req.headers['x-access-token'];
+  const userEmail = jws.decode(token).payload;
+  const user = await userModel.findOne({ where: { email: userEmail } });
+  const groupId = req.params.id;
+  if (user.groupId === groupId) {
+    next();
+  } else {
+    return res.status(403).json({ message: 'Accès refusé' });
+  }
+}
+
+//Middleware de vérification de l'appartenance à un groupe
+async function verifyGroup(req, res, next) {
+  const token = req.headers['x-access-token'];
+  const userEmail = jws.decode(token).payload;
+  const user = await userModel.findOne({ where: { email: userEmail } });
+  const groupId = req.params.id;
+  if (user.groupId === groupId) {
+    next();
+  } else {
+    return res.status(403).json({ message: 'Accès refusé' });
+  }
+}
+
 module.exports = {
   verifyToken,
   verifyAdmin
