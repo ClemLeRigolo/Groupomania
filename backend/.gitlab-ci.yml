@@ -11,7 +11,7 @@ lint-js:                # Vérification de la qualité du code javascript
   image: node
   script:
     - npm install eslint
-    - npx eslint src/*.js > lintes_report.txt
+    - npx eslint backend/src/*.js > lintes_report.txt
   artifacts:            # Le rapport sera disponible pour d'autres jobs
     when: always        # l’artefact est rendu disponible même s’il y a des erreurs
     paths:

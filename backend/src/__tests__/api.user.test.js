@@ -1,5 +1,5 @@
-const app = require('../app')
-const request = require('supertest')
+const app = require('../app');
+const request = require('supertest');
 
 test('Test if user can log in and list users', async () => {
   let response = await request(app)
