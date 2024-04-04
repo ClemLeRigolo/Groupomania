@@ -65,17 +65,37 @@ test('Test if an admin can update an user', async () => {
   response = await request(app)
     .put('/api/users/2')
     .set('x-access-token', response.body.token)
-    .send({ name: 'John Deux'})
+    .send({ name: 'John Deux' })
   expect(response.statusCode).toBe(200)
   expect(response.body.message).toBe('User updated')
 })
 
 test('Test if an user can create an account with an already used email', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
     .send({ name: 'John Trois', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
   expect(response.statusCode).toBe(400)
   expect(response.body.message).toBe('Validation error')
+})
+
+test('Test if an user try something with a wrong token', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' })
+  expect(response.statusCode).toBe(200)
+  expect(response.body).toHaveProperty('token')
+  response = await request(app)
+    .get('/api/users')
+    .set('x-access-token', response.body.token + 'a')
+  expect(response.statusCode).toBe(403)
+  expect(response.body.message).toBe('Token invalide')
+})
+
+test('Test if an user try something without token', async () => {
+  const response = await request(app)
+    .get('/api/users')
+  expect(response.statusCode).toBe(403)
+  expect(response.body.message).toBe('Token non fourni')
 })
 
 test('Test if an admin can delete an user', async () => {
@@ -92,7 +112,7 @@ test('Test if an admin can delete an user', async () => {
 })
 
 test('Test if an user can log on an unexisting account', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/login')
     .send({ email: 'existe.pas@grenoble-inp.org', password: '1m02P@SsF0rt!' })
   expect(response.statusCode).toBe(403)
@@ -100,7 +120,7 @@ test('Test if an user can log on an unexisting account', async () => {
 })
 
 test('Test if an user can create an account with a weak password', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
     .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '123456' })
   expect(response.statusCode).toBe(400)
@@ -108,7 +128,7 @@ test('Test if an user can create an account with a weak password', async () => {
 })
 
 test('Test if an user can create an account with an invalid email', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
     .send({ name: 'John Doe', email: 'john.doe', password: '1m02P@SsF0rt!' })
   expect(response.statusCode).toBe(400)
@@ -116,7 +136,7 @@ test('Test if an user can create an account with an invalid email', async () => 
 })
 
 test('Test if an user can create an account with an invalid name', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
     .send({ name: 'John Doe!', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
   expect(response.statusCode).toBe(400)
