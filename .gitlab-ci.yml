@@ -11,11 +11,24 @@ lint-js:
   image: node
   script:
     - npm install eslint
-    - npx eslint "backend/src/**/*.js" "backend/src/*.js" > lintes_report.txt
+    - npx eslint --quiet "backend/src/**/*.js" "backend/src/*.js" > lintes_report.txt
   artifacts:
     when: always
     paths:
       - lintes_report.txt
+
+test-backend:
+  stage: test
+  tags:
+    - docker
+  image: node
+  script:
+    - npm install
+    - npm run test
+  artifacts:
+    when: always
+    paths:
+      - test_results/
 
 badges:
   stage: deploy
@@ -27,6 +40,7 @@ badges:
     - bash genereBadges.sh
   dependencies:
     - lint-js
+    - test-backend
   artifacts:
     paths:
       - lint.svg
