@@ -1,7 +1,6 @@
 const app = require('../app');
 const request = require('supertest');
 
-//tell eslint that test and expect are global variables
 /* global test expect */
 
 test('Test if user can log in and list users', async () => {
@@ -99,6 +98,123 @@ test('Test if an user try something without token', async () => {
     .get('/api/users');
   expect(response.statusCode).toBe(403);
   expect(response.body.message).toBe('Token non fourni');
+});
+
+test('Test if an user can list his groups', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  response = await request(app)
+    .get('/api/mygroups')
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning user groups');
+});
+
+test('Test if an user can create a group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  response = await request(app)
+    .post('/api/mygroups')
+    .set('x-access-token', response.body.token)
+    .send({ name: 'Groupe de John' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Group Created');
+});
+
+test('Test get group owned by user and list the memebers', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  const token = response.body.token;
+  response = await request(app)
+    .get('/api/mygroups')
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning user groups');
+  expect(response.body.data.length).toBeGreaterThan(0);
+  const gid = response.body.data[0].id;
+  response = await request(app)
+    .get(`/api/mygroups/${gid}`)
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning group members');
+});
+
+test('Test if an user can add a member to his group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  const token = response.body.token;
+  response = await request(app)
+    .get('/api/mygroups')
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning user groups');
+  expect(response.body.data.length).toBeGreaterThan(0);
+  const gid = response.body.data[0].id;
+  response = await request(app)
+    .get('/api/users')
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning users');
+  expect(response.body.data.length).toBeGreaterThan(0);
+  const uid = response.body.data[0].id;
+  response = await request(app)
+    .put(`/api/mygroups/${gid}/${uid}`)
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('User added to group');
+});
+
+test('Test if an user can remove a member from his group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  const token = response.body.token;
+  response = await request(app)
+    .get('/api/mygroups')
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning user groups');
+  expect(response.body.data.length).toBeGreaterThan(0);
+  const gid = response.body.data[0].id;
+  response = await request(app)
+    .get(`/api/mygroups/${gid}`)
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning group members');
+  expect(response.body.data.length).toBeGreaterThan(0);
+  const uid = response.body.data[0].id;
+  response = await request(app)
+    .delete(`/api/mygroups/${gid}/${uid}`)
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('User ' + uid + ' removed from group ' + gid);
+});
+
+test('Test if an user can list groups where he is a member', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  response = await request(app)
+    .get('/api/groupsmember')
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning groups current user is in');
 });
 
 test('Test if an admin can delete an user', async () => {
