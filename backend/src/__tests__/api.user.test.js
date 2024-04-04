@@ -1,124 +1,147 @@
-const app = require('../app')
-const request = require('supertest')
+const app = require('../app');
+const request = require('supertest');
+
+//tell eslint that test and expect are global variables
+/* global test expect */
 
 test('Test if user can log in and list users', async () => {
   let response = await request(app)
     .post('/login')
-    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
   response = await request(app)
     .get('/api/users')
-    .set('x-access-token', response.body.token)
-  expect(response.statusCode).toBe(200)
-  expect(response.body.message).toBe('Returning users')
-  expect(response.body.data.length).toBeGreaterThan(0)
-})
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning users');
+  expect(response.body.data.length).toBeGreaterThan(0);
+});
 
 test('Test if en user can create an account and log in', async () => {
   let response = await request(app)
     .post('/api/users')
-    .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body.message).toBe('User Added')
+    .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('User Added');
   response = await request(app)
     .post('/login')
-    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
-})
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+});
 
 test('Test if an user cant update his email', async () => {
   let response = await request(app)
     .post('/login')
-    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
   response = await request(app)
     .put('/api/users/2')
     .set('x-access-token', response.body.token)
-    .send({ email: 'john.new.doe@grenoble-inp.org' })
-  expect(response.statusCode).toBe(403)
-  expect(response.body.message).toBe('Accès refusé')
-})
+    .send({ email: 'john.new.doe@grenoble-inp.org' });
+  expect(response.statusCode).toBe(403);
+  expect(response.body.message).toBe('Accès refusé');
+});
 
 test('Test if an user can update his password', async () => {
   let response = await request(app)
     .post('/login')
-    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
   response = await request(app)
     .post('/api/password')
     .set('x-access-token', response.body.token)
-    .send({ password: '1m02P@SsF0rt!2' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body.message).toBe('Mot de passe mis à jour avec succès')
-})
+    .send({ password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Mot de passe mis à jour avec succès');
+});
 
 test('Test if an admin can update an user', async () => {
   let response = await request(app)
     .post('/login')
-    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
   response = await request(app)
     .put('/api/users/2')
     .set('x-access-token', response.body.token)
-    .send({ name: 'John Deux'})
-  expect(response.statusCode).toBe(200)
-  expect(response.body.message).toBe('User updated')
-})
+    .send({ name: 'John Deux' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('User updated');
+});
 
 test('Test if an user can create an account with an already used email', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
-    .send({ name: 'John Trois', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(400)
-  expect(response.body.message).toBe('Validation error')
-})
+    .send({ name: 'John Trois', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('Validation error');
+});
+
+test('Test if an user try something with a wrong token', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  response = await request(app)
+    .get('/api/users')
+    .set('x-access-token', response.body.token + 'a');
+  expect(response.statusCode).toBe(403);
+  expect(response.body.message).toBe('Token invalide');
+});
+
+test('Test if an user try something without token', async () => {
+  const response = await request(app)
+    .get('/api/users');
+  expect(response.statusCode).toBe(403);
+  expect(response.body.message).toBe('Token non fourni');
+});
 
 test('Test if an admin can delete an user', async () => {
   let response = await request(app)
     .post('/login')
-    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' })
-  expect(response.statusCode).toBe(200)
-  expect(response.body).toHaveProperty('token')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
   response = await request(app)
     .delete('/api/users/2')
-    .set('x-access-token', response.body.token)
-  expect(response.statusCode).toBe(200)
-  expect(response.body.message).toBe('User deleted')
-})
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('User deleted');
+});
 
 test('Test if an user can log on an unexisting account', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/login')
-    .send({ email: 'existe.pas@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(403)
-  expect(response.body.message).toBe('Wrong email/password')
-})
+    .send({ email: 'existe.pas@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(403);
+  expect(response.body.message).toBe('Wrong email/password');
+});
 
 test('Test if an user can create an account with a weak password', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
-    .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '123456' })
-  expect(response.statusCode).toBe(400)
-  expect(response.body.message).toBe('Weak password!')
-})
+    .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '123456' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('Weak password!');
+});
 
 test('Test if an user can create an account with an invalid email', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
-    .send({ name: 'John Doe', email: 'john.doe', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(400)
-  expect(response.body.message).toBe('Validation error: Validation isEmail on email failed')
-})
+    .send({ name: 'John Doe', email: 'john.doe', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('Validation error: Validation isEmail on email failed');
+});
 
 test('Test if an user can create an account with an invalid name', async () => {
-  let response = await request(app)
+  const response = await request(app)
     .post('/api/users')
-    .send({ name: 'John Doe!', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' })
-  expect(response.statusCode).toBe(400)
-  expect(response.body.message).toBe('Validation error: Validation is on name failed')
-})
+    .send({ name: 'John Doe!', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('Validation error: Validation is on name failed');
+});

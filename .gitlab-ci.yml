@@ -1,0 +1,48 @@
+stages:                 # Les étapes associées au projet.
+  - lint                # Pour la vérification statique du code 
+  - build               # fabrication de l'application
+  - test                # Test de l'application
+  - deploy              # Deploiement
+
+lint-js:
+  stage: lint
+  tags:
+    - docker
+  image: node
+  script:
+    - npm install eslint
+    - npx eslint "backend/src/**/*.js" "backend/src/*.js" > lintes_report.txt
+  artifacts:
+    when: always
+    paths:
+      - lintes_report.txt
+
+test-backend:
+  stage: test
+  tags:
+    - docker
+  image: node
+  script:
+    - cd backend
+    - npm install
+    - npm run test
+  artifacts:
+    when: always
+    paths:
+      - test_report.txt
+
+badges:
+  stage: deploy
+  tags:
+    - docker
+  image: python
+  script:
+    - pip install anybadge
+    - bash genereBadges.sh
+  dependencies:
+    - lint-js
+    - test-backend
+  artifacts:
+    paths:
+      - lint.svg
+  when: always
