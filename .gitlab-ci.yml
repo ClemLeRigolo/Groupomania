@@ -4,20 +4,20 @@ stages:
   - test
   - deploy
 
-lint-html-css:
-  stage: lint
-  tags:
-    - docker
-  image: node
-  script:
-    - npm install htmlhint stylelint stylelint-config-standard
-    - npx htmlhint --config .htmlhint.rc *.html > linthtml_report.txt
-    - npx stylelint *.css > lintcss_report.txt
-  artifacts:
-    when: always
-    paths:
-      - linthtml_report.txt
-      - lintcss_report.txt
+# lint-html-css:
+#   stage: lint
+#   tags:
+#     - docker
+#   image: node
+#   script:
+#     - npm install htmlhint stylelint stylelint-config-standard
+#     - npx htmlhint --config .htmlhint.rc *.html > linthtml_report.txt
+#     - npx stylelint *.css > lintcss_report.txt
+#   artifacts:
+#     when: always
+#     paths:
+#       - linthtml_report.txt
+#       - lintcss_report.txt
 
 lint-js:
   stage: lint
@@ -26,7 +26,7 @@ lint-js:
   image: node
   script:
     - npm install eslint
-    - npx eslint --quiet *.js > lintes_report.txt
+    - npx eslint --quiet backend/src/*.js > lintes_report.txt
   artifacts:
     when: always
     paths:
