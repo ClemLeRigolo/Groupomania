@@ -2,7 +2,7 @@
 NBERR=$(grep -e "^ERROR" lintes_report.txt | wc -l)
 NBWARN=$(grep -e "^WARNING" lintes_report.txt | wc -l)
 
-LAST_LINE=$(tail -n 1 lintes_report.txt)
+LAST_LINE=$(tail -n 2 lintes_report.txt)
 
 color="green"
 if [[ $NBERR > 0 ]]

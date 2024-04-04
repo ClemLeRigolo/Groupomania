@@ -29,7 +29,7 @@ test-backend:
   artifacts:
     when: always
     paths:
-      - test_results/
+      - test_report.txt
 
 badges:
   stage: deploy
