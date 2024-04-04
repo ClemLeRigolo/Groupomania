@@ -29,5 +29,5 @@ badges:
     - lint-js
   artifacts:
     paths:
-      - badge_lint.svg
+      - lint.svg
   when: always
