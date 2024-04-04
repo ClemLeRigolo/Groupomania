@@ -52,7 +52,7 @@ test('Test if an user can update his password', async () => {
   expect(response.statusCode).toBe(200);
   expect(response.body).toHaveProperty('token');
   response = await request(app)
-    .post('/api/password')
+    .put('/api/password')
     .set('x-access-token', response.body.token)
     .send({ password: '1m02P@SsF0rt!2' });
   expect(response.statusCode).toBe(200);
