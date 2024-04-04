@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const status = require('http-status')
 const userModel = require('../models/users.js')
 const has = require('has-keys')
@@ -9,34 +8,11 @@ require('mandatoryenv').load(['TOKENSECRET'])
 const { TOKENSECRET } = process.env
 const {getConnectedUserId} = require('./helpers.js')
 
-=======
-const status = require('http-status');
-const userModel = require('../models/users.js');
-const has = require('has-keys');
-const CodeError = require('../util/CodeError.js');
-const bcrypt = require('bcrypt');
-const jws = require('jws');
-require('mandatoryenv').load(['TOKENSECRET']);
-const { TOKENSECRET } = process.env;
->>>>>>> 448a7ce746ec3dcc50996f6bba53976ab4070ff3
 
 function validPassword (password) {
   return /^(?=.*[\d])(?=.*[A-Z])(?=.*[a-z])(?=.*[!@#$%^&*])[\w!@#$%^&*]{8,}$/.test(password);
 }
 
-<<<<<<< HEAD
-=======
-async function getConnectedUserId(req, res) {
-  // #swagger.tags = ['Users']
-  // #swagger.summary = 'Get the id of the connected user'
-  const token = req.headers['x-access-token'];
-  const { payload } = jws.decode(token);
-  const user = await userModel.findOne({ where: { email: payload } });
-  //res.json({ status: true, message: 'Returning user id', data: user.id })
-  return user.id;
-}
-
->>>>>>> 448a7ce746ec3dcc50996f6bba53976ab4070ff3
 module.exports = {
   async login (req, res) {
     // #swagger.tags = ['Users']
