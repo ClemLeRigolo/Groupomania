@@ -1,5 +1,5 @@
-const Sequelize = require('sequelize')
-const db = require('./database.js')
+const Sequelize = require('sequelize');
+const db = require('./database.js');
 const users = db.define('users', {
   id: {
     primaryKey: true,
@@ -29,5 +29,5 @@ const users = db.define('users', {
     type: Sequelize.BOOLEAN,
     defaultValue: false // Default value for isAdmin is set to false
   }
-}, { timestamps: false })
-module.exports = users
+}, { timestamps: false });
+module.exports = users;
