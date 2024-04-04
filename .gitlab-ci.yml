@@ -45,4 +45,5 @@ badges:
   artifacts:
     paths:
       - lint.svg
+      - test.svg
   when: always

@@ -29,4 +29,4 @@ else
   COLOR="red"
 fi
 
-anybadge -l "$LABEL" -v "$PASSED/$TOTAL" -c "$COLOR" -f "tests.svg"
+anybadge -l "$LABEL" -v "$PASSED/$TOTAL" -c "$COLOR" -f "test.svg"
