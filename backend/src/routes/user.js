@@ -11,13 +11,18 @@ function verifyToken(req, res, next) {
     const token = req.headers['x-access-token'];
     console.log(token);
 
+    if (req.originalUrl === '/api/users' && req.method === 'POST') {
+        console.log(`no token needed for ${req.method} ${req.originalUrl}`)
+        return next()
+    }
+
     if (!token) {
-        return res.status(401).json({ message: 'Token non fourni' });
+        return res.status(403).json({ message: 'Token non fourni' });
     }
 
     // Vérification de la validité du token
     if (!jws.verify(token, 'HS256', TOKENSECRET)) {
-        return res.status(401).json({ message: 'Token invalide' });
+        return res.status(403).json({ message: 'Token invalide' });
     }
 
     // Vérification de l'existence de l'utilisateur dans la base de données
