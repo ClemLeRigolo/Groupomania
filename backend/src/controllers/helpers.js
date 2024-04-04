@@ -12,4 +12,17 @@ async function getConnectedUserId(req, res) {
   return user.id;
 }
 
-module.exports = { getConnectedUserId };
+async function checkIfUserInGroup(userId, groupId) {
+  // #swagger.tags = ['Users']
+  // #swagger.summary = 'Check if user is in group'
+  const user = await userModel.findByPk(userId);
+  const groups = await user.getGroups();
+  for (const group of groups) {
+    if (group.id == groupId) {
+      return true;
+    }
+  }
+  return false;
+}
+
+module.exports = { getConnectedUserId, checkIfUserInGroup };

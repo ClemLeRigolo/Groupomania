@@ -14,15 +14,20 @@ const groupModel = require('../models/groups.js');
     name: 'Sebastien Viardot', email: 'Sebastien.Viardot@grenoble-inp.fr', passhash, isAdmin: true
   });
 
+  // Ajouter ici le code permettant d'initialiser par défaut la base de donnée
+
   passhash = await bcrypt.hash('Azerty1234!', 2);
   console.log(passhash);
   await userModel.create({
     name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: true
   });
 
-  // Ajouter ici le code permettant d'initialiser par défaut la base de donnée
-  await groupModel.create({ name: 'Groupe'});
-  await groupModel.create({ name: 'Group'});
+  await groupModel.create({ 
+    name: 'GroupeViardot', ownerId: 1
+  });
+  await groupModel.create({
+    name: 'Ensiblagues', ownerId: 2
+  });
 
   console.log('Base de données initialisée.');
 })();

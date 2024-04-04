@@ -4,8 +4,7 @@ const userModel = require('../models/users.js');
 const has = require('has-keys');
 const CodeError = require('../util/CodeError.js');
 const jws = require('jws');
-const {getConnectedUserId} = require('./helpers.js');
-
+const {getConnectedUserId, checkIfUserInGroup} = require('./helpers.js');
 
 module.exports = {
   async listUserGroups(req, res) {
@@ -72,6 +71,10 @@ module.exports = {
       throw new CodeError('User not found', status.NOT_FOUND);
     }
 
+    if (await checkIfUserInGroup(uid, gid)) {
+      throw new CodeError('User already in group', status.BAD_REQUEST);
+    }
+
     await group.addUser(user);
     res.json({ status: true, message: 'User added to group' });
   },
@@ -95,8 +98,12 @@ module.exports = {
       throw new CodeError('User not found', status.NOT_FOUND);
     }
 
+    if (!await checkIfUserInGroup(uid, gid)) {
+      throw new CodeError('User not in group', status.BAD_REQUEST);
+    }
+
     await group.removeUser(user);
-    res.json({ status: true, message: 'User removed from group' });
+    res.json({ status: true, message: 'User '+ uid +' removed from group '+ gid});
   },
 
   async listMemberGroups(req, res) {
@@ -108,10 +115,12 @@ module.exports = {
         {
           model: userModel,
           where: { id: userId },
+          attributes: [] // Do not return user attributes
         },
       ],
       attributes: ['id', 'name'],
     });
-    res.json({ status: true, message: 'Returning member groups', data: groups });
+    res.json({ status: true, message: 'Returning groups current user is in', data: groups });
+    
   }
 };

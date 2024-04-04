@@ -18,6 +18,7 @@ module.exports = {
     // #swagger.tags = ['Users']
     // #swagger.summary = 'Verify credentials of user using email and password and return token'
     // #swagger.parameters['obj'] = { in: 'body', schema: { $email: 'John.Doe@acme.com', $password: '12345'}}
+    console.log(req.body);
     if (!has(req.body, ['email', 'password'])) throw new CodeError('You must specify the email and password', status.BAD_REQUEST);
     const { email, password } = req.body;
     const user = await userModel.findOne({ where: { email } });
