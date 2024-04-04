@@ -53,7 +53,7 @@ badges:
     - bash genereBadges.sh
   dependencies:
     - lint-js
-    - lint-html-css
+#    - lint-html-css
   artifacts:
     paths:
       - badge_lint.svg
