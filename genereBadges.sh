@@ -10,4 +10,4 @@ then
     color="orange"
   fi
 fi
-anybadge -o -l "LINT" -v "$NBERR $NBWARN" -c "$color" -f "lint.svg"
+anybadge -o -l "LINT" -v "$NBERR erreurs $NBWARN warnings" -c "$color" -f "lint.svg"
