@@ -39,4 +39,4 @@ if [[ $TEST_SUITES_PASSED -lt $TEST_SUITES_TOTAL || $TESTS_PASSED -lt $TESTS_TOT
 fi
 
 # Génération du badge SVG
-anybadge -o test.svg -l "Tests" -v "$TESTS_PASSED / $TESTS_TOTAL" -c "$color"
+anybadge -o -l "Test Backend" -v "$TESTS_PASSED / $TESTS_TOTAL" -c "$color" -f "test.svg"
