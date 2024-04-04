@@ -4,16 +4,16 @@ stages:                 # Les étapes associées au projet.
   - test                # Test de l'application
   - deploy              # Deploiement
 
-lint-js:                # Vérification de la qualité du code javascript
-  stage: lint           # Dans l'étape lint (s'exécutera en parallèle de lint-html-css)
+lint-js:
+  stage: lint
   tags:
     - docker
   image: node
   script:
     - npm install eslint
-    - npx eslint backend/src/*.js > lintes_report.txt
-  artifacts:            # Le rapport sera disponible pour d'autres jobs
-    when: always        # l’artefact est rendu disponible même s’il y a des erreurs
+    - npx eslint --quiet *.js > lintes_report.txt
+  artifacts:
+    when: always
     paths:
       - lintes_report.txt
 
