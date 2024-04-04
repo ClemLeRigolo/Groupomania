@@ -1,51 +1,52 @@
+# Badges d'état
 lint:
-stage: lint
-only:
-- main
-image: node:16-alpine
-script:
-- npm install
-- npm run lint
+  stage: lint
+  only:
+    - main
+  image: node:16-alpine
+  script:
+    - npm install
+    - npm run lint
 
 test:
-stage: test
-only:
-- main
-image: node:16-alpine
-script:
-- npm install
-- npm test
+  stage: test
+  only:
+    - main
+  image: node:16-alpine  
+  script:
+    - npm install 
+    - npm test
 
 build:
-stage: build
-image: docker:latest
-script:
-- docker build -t $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG .
+  stage: build
+  image: docker:latest
+  script:
+    - docker build -t $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG .
 
 deploy-dev:
-stage: deploy
-image: docker:stable
-variables:
-DOCKER_IMAGE: $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG
-script:
-- scalingo --app $SCALINGO_APP_NAME docker-push $DOCKER_IMAGE
-- scalingo --app $SCALINGO_APP_NAME deploy $DOCKER_IMAGE
-environment:
-name: dev
-only:
-- main
-except:
-- master
+  stage: deploy
+  image: docker:stable
+  variables:
+    DOCKER_IMAGE: $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG
+  script:
+    - scalingo --app $SCALINGO_APP_NAME docker-push $DOCKER_IMAGE
+    - scalingo --app $SCALINGO_APP_NAME deploy $DOCKER_IMAGE
+  environment:
+    name: dev
+  only:
+    - main
+  except:
+    - master
 
 deploy-prod:
-stage: deploy
-image: docker:stable
-variables:
-DOCKER_IMAGE: $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG
-script:
-- scalingo --app $SCALINGO_PROD_APP docker-push $DOCKER_IMAGE
-- scalingo --app $SCALINGO_PROD_APP deploy $DOCKER_IMAGE
-environment:
-name: prod
-only:
-- master
+  stage: deploy
+  image: docker:stable
+  variables:
+    DOCKER_IMAGE: $DOCKER_REGISTRY/${CI_PROJECT_PATH}:$CI_COMMIT_REF_SLUG
+  script:  
+    - scalingo --app $SCALINGO_PROD_APP docker-push $DOCKER_IMAGE
+    - scalingo --app $SCALINGO_PROD_APP deploy $DOCKER_IMAGE
+  environment:
+    name: prod
+  only:
+    - master
