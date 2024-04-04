@@ -74,7 +74,7 @@ scalingo:
     - mkdir -p ~/.dpl
     - ssh-keygen -t rsa -N "" -C $HOSTNAME -f ~/.dpl/id_rsa
     # Ajouter à scalingo la clé publique créée précédemment
-    - scalingo keys-remove dpl_tmp_key # On la supprime au préalable au cas où elle aurait déjà été ajoutée
+    # - scalingo keys-remove dpl_tmp_key # On la supprime au préalable au cas où elle aurait déjà été ajoutée
     - scalingo keys-add dpl_tmp_key ~/.dpl/id_rsa.pub
     # Initialiser le dépôt scalingo distant (en forçant si ce n'est pas le première fois)
     - scalingo --app $SCALINGO_APP_NAME git-setup --remote scalingo-dpl --force
