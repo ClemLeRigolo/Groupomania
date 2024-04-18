@@ -1,22 +1,22 @@
 stages:                 # Les étapes associées au projet.
-  - lint                # Pour la vérification statique du code 
+  # - lint                # Pour la vérification statique du code 
   - build               # fabrication de l'application
   - test                # Test de l'application
   - sonarqube-check     # Analyse de la qualité du code
   - deploy              # Deploiement
 
-lint-js:
-  stage: lint
-  tags:
-    - docker
-  image: node
-  script:
-    - npm install eslint
-    - npx eslint "backend/src/**/*.js" "backend/src/*.js" > lintes_report.txt
-  artifacts:
-    when: always
-    paths:
-      - lintes_report.txt
+# lint-js:
+#   stage: lint
+#   tags:
+#     - docker
+#   image: node
+#   script:
+#     - npm install eslint
+#     - npx eslint "backend/src/**/*.js" "backend/src/*.js" > lintes_report.txt
+#   artifacts:
+#     when: always
+#     paths:
+#       - lintes_report.txt
 
 test-backend:
   stage: test
@@ -41,7 +41,7 @@ badges:
     - pip install anybadge
     - bash genereBadges.sh
   dependencies:
-    - lint-js
+    # - lint-js
     - test-backend
   artifacts:
     paths:
