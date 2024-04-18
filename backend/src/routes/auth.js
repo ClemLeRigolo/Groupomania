@@ -98,6 +98,7 @@ async function verifyGroupOwner(req, res, next, gid) {
   }
 }
 
+//Middleware de vérification de l'appartenance à un groupe
 async function verifyGroupMembership(req, res, next, gid) {
   const token = req.headers['x-access-token'];
   const userEmail = jws.decode(token).payload;
@@ -128,44 +129,38 @@ async function verifyGroupMembership(req, res, next, gid) {
   }
 }
 
-// //Middleware de vérification de l'appartenance à un groupe
-// async function verifyGroupMembership(req, res, next) {
-//   const token = req.headers['x-access-token'];
-//   const userEmail = jws.decode(token).payload;
-
-//   try {
-//     const user = await userModel.findOne({ where: { email: userEmail } });
-
-//     if (!user) {
-//       return res.status(401).json({ message: 'Utilisateur non trouvé' });
-//     }
-
-//     const groupId = req.params.groupId; // Supposons que l'ID du groupe est passé en tant que paramètre d'URL
-
-//     const group = await groups.findOne({
-//       where: { id: groupId },
-//       include: [{ model: userModel, as: 'members' }],
-//     });
-
-//     if (!group) {
-//       return res.status(404).json({ message: 'Groupe non trouvé' });
-//     }
-
-//     const isMember = group.members.some((member) => member.id === user.id);
-
-//     if (!isMember) {
-//       return res.status(403).json({ message: 'Accès refusé. Vous n\'êtes pas membre de ce groupe' });
-//     }
-
-//     next();
-//   } catch (error) {
-//     console.error('Erreur lors de la vérification de l\'appartenance au groupe :', error);
-//     return res.status(500).json({ message: 'Une erreur s\'est produite lors de la vérification de l\'appartenance au groupe' });
-//   }
-// }
+async function verifyOwnershipOrMembership(req, res, next, gid) {
+  //use verifyGroupOwner and verifyGroupMembership
+  const token = req.headers['x-access-token'];
+  const userEmail = jws.decode(token).payload;
+  console.log('gid!!!!', gid);
+  try {
+    const user = await userModel.findOne({ where: { email: userEmail } });
+    
+    if (!user) {
+      return res.status(401).json({ message: 'Utilisateur non trouvé' });
+    }
+    
+    const group = await groupModel.findOne({ where: { id: gid } });
+    
+    if (!group) {
+      return res.status(404).json({ message: 'Groupe non trouvé' });
+    }
+    
+    if (group.ownerId !== user.id && !user.isAdmin && !group.members.some((member) => member.id === user.id)) {
+      return res.status(403).json({ message: 'Accès refusé. Vous n\'êtes pas le propriétaire du groupe, ni administrateur, ni membre du groupe' });
+    }
+    
+    next();
+  } catch (error) {
+    console.error('Erreur lors de la vérification du propriétaire du groupe :', error);
+    return res.status(500).json({ message: 'Une erreur s\'est produite lors de la vérification du propriétaire du groupe' });
+  }
+}
 
 module.exports = {
   verifyToken,
   verifyAdmin,
-  verifyGroupOwner
+  verifyGroupOwner,
+  verifyOwnershipOrMembership
 };

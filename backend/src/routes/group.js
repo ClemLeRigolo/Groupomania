@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const group = require('../controllers/group.js');
 
-const { verifyToken, verifyGroupOwner } = require('./auth.js');
+const { verifyToken, verifyGroupOwner, verifyOwnershipOrMembership } = require('./auth.js');
 
 // Middleware de vérification du token
 router.use(verifyToken);
@@ -36,9 +36,9 @@ router.delete('/api/mygroups/:gid', verifyGroupOwner, async (req, res, next) => 
   await verifyGroupOwner(req, res, next, gid);
 },group.deleteGroup);
 
-router.delete('/api/mygroups/:gid/:uid', verifyGroupOwner, async (req, res, next) => {
+router.delete('/api/mygroups/:gid/:uid', verifyOwnershipOrMembership, async (req, res, next) => {
   const gid = req.params.gid;
-  await verifyGroupOwner(req, res, next, gid);
+  await verifyOwnershipOrMembership(req, res, next, gid);
 },group.removeUserFromGroup);
 
 
