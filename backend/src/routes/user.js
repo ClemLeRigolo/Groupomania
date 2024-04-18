@@ -18,7 +18,7 @@ router.put('/api/password', verifyToken, user.updatePassword);
 // Routes sans vérification du token
 
 router.post('/login', user.login); 
-router.post('/api/users', user.newUser);
+router.post('/api/users', user.register);
 
 
 module.exports = router;

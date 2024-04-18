@@ -31,7 +31,7 @@ module.exports = {
     }
     res.status(status.FORBIDDEN).json({ status: false, message: 'Wrong email/password' });
   },
-  async newUser(req, res) {
+  async register(req, res) {
     // #swagger.tags = ['Users']
     // #swagger.summary = 'New User'
     // #swagger.parameters['obj'] = { in: 'body', description:'Name and email', schema: { $name: 'John Doe', $email: 'John.Doe@acme.com', $password: '1m02P@SsF0rt!'}}
