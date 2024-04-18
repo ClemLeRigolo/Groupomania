@@ -2,8 +2,11 @@ const express = require('express');
 const router = express.Router();
 const user = require('../controllers/user.js');
 
-const { verifyToken, verifyAdmin } = require('./auth');
+const { cors, verifyToken, verifyAdmin } = require('./auth');
   
+// Middleware Cross Origin Resource Sharing
+router.use(cors);
+
 // Routes avec vérification du token & admin
 
 router.put('/api/users/:id', verifyToken, verifyAdmin, user.updateUser);

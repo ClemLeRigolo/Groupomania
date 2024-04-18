@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 const group = require('../controllers/group.js');
 
-const { verifyToken, verifyGroupOwner, verifyOwnershipOrMembership } = require('./auth.js');
+const { cors, verifyToken, verifyGroupOwner, verifyOwnershipOrMembership } = require('./auth.js');
+
+// Middleware Cross Origin Resource Sharing
+router.use(cors);
 
 // Middleware de vérification du token
 router.use(verifyToken);
