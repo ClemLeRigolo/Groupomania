@@ -19,7 +19,7 @@ const groupModel = require('../models/groups.js');
   passhash = await bcrypt.hash('Azerty1234!', 2);
   console.log(passhash);
   await userModel.create({
-    name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: true
+    name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: false
   });
 
   await groupModel.create({ 

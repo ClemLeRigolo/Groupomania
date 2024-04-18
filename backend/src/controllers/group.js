@@ -11,9 +11,16 @@ module.exports = {
     // #swagger.tags = ['Groups']
     // #swagger.summary = 'List user groups'
     const userId = await getConnectedUserId(req, res);
-
+    const user = await userModel.findByPk(userId);
+  
+    let whereClause = { ownerId: userId };
+    console.log('UTILISATEUR:',user);
+    if (user.isAdmin) {
+      whereClause = {};
+    }
+  
     const groups = await groupModel.findAll({
-      where: { ownerId: userId },
+      where: whereClause,
       attributes: ['id', 'name'],
     });
     res.json({ status: true, message: 'Returning user groups', data: groups });
@@ -77,6 +84,22 @@ module.exports = {
 
     await group.addUser(user);
     res.json({ status: true, message: 'User added to group' });
+  },
+
+  async deleteGroup(req, res) {
+    // #swagger.tags = ['Groups']
+    // #swagger.summary = 'Delete group'
+    // #swagger.parameters['gid'] = { in: 'path', description: "Group ID", required: true }
+
+    const { gid } = req.params;
+    const group = await groupModel.findByPk(gid);
+
+    if (!group) {
+      throw new CodeError('Group not found', status.NOT_FOUND);
+    }
+
+    await group.destroy();
+    res.json({ status: true, message: 'Group deleted' });
   },
 
   async removeUserFromGroup(req, res) {

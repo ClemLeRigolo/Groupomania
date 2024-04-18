@@ -27,8 +27,26 @@ const groups = db.define(
   { timestamps: false }
 );
 
-groups.belongsTo(userModel, { as: 'owner', foreignKey: 'ownerId' });
-groups.belongsToMany(userModel, { through: 'User_Group', foreignKey: 'groupId' });
-userModel.belongsToMany(groups, { through: 'User_Group', foreignKey: 'member_id' });
+groups.belongsTo(userModel, {
+  as: 'owner',
+  foreignKey: {
+    name: 'ownerId',
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
+  }
+});
+
+groups.belongsToMany(userModel, {
+  through: 'User_Group',
+  foreignKey: {
+    name: 'groupId',
+    onDelete: 'SET NULL' // au lieu de rien
+  }  
+});
+
+userModel.belongsToMany(groups, {
+  through: 'User_Group',
+  foreignKey: 'member_id'
+});
 
 module.exports = groups;

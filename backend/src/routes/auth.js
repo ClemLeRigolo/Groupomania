@@ -73,7 +73,6 @@ async function userExistsInDatabase(userEmail) {
 async function verifyGroupOwner(req, res, next, gid) {
   const token = req.headers['x-access-token'];
   const userEmail = jws.decode(token).payload;
-  console.log('AAAAAAAAAAH\n AAAAAAAAAAAAAAAH\n');
   console.log('gid!!!!', gid);
   try {
     const user = await userModel.findOne({ where: { email: userEmail } });
@@ -88,8 +87,8 @@ async function verifyGroupOwner(req, res, next, gid) {
       return res.status(404).json({ message: 'Groupe non trouvé' });
     }
     
-    if (group.ownerId !== user.id) {
-      return res.status(403).json({ message: 'Accès refusé. Vous n\'êtes pas le propriétaire du groupe' });
+    if (group.ownerId !== user.id && !user.isAdmin) {
+      return res.status(403).json({ message: 'Accès refusé. Vous n\'êtes pas le propriétaire du groupe ni administrateur' });
     }
     
     next();

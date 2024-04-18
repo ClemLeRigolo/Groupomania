@@ -31,6 +31,11 @@ router.put('/api/mygroups/:gid/:uid', verifyGroupOwner, async (req, res, next) =
   await verifyGroupOwner(req, res, next, gid);
 },group.addUserToGroup);
 
+router.delete('/api/mygroups/:gid', verifyGroupOwner, async (req, res, next) => {
+  const gid = req.params.gid;
+  await verifyGroupOwner(req, res, next, gid);
+},group.deleteGroup);
+
 router.delete('/api/mygroups/:gid/:uid', verifyGroupOwner, async (req, res, next) => {
   const gid = req.params.gid;
   await verifyGroupOwner(req, res, next, gid);
