@@ -36,8 +36,6 @@ Ici vous décrivez les fonctionnalités souhaitées et celles effectivement mise
 
 ### Cas d'usage
 
-A modifier/compléter 
-
 ```plantuml
 @startuml
 left to right direction
