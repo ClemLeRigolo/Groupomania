@@ -53,6 +53,9 @@ rectangle Application {
   usecase "Delete user in one of my groups" as AU
   usecase "Delete a Group" as DG
   usecase "Change role" as CR
+  usecase "Send message in one of my group" as SM
+  usecase "Join a group" as JM
+  usecase "View my groups messages" as VM
 }
 a --> DG
 a --> CR
@@ -60,6 +63,9 @@ v --> R
 u --> C
 u --> AU
 u --> CG
+u --> JM
+u --> SM
+u --> VM
 @enduml
 ```
 
