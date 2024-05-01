@@ -62,3 +62,27 @@ elif [[ $(echo "$CODE_COVERAGE < 90" | bc) -eq 1 ]]; then
 fi
 
 anybadge -o -l "Coverage backend" -v "$CODE_COVERAGE%" -c "$coverage_color" -f "coverage.svg"
+
+# Génération du badge pour le frontend depuis cypress_report.txt
+FRONTEND_REPORT="cypress_report.txt"
+
+# Extraction des informations pertinentes à partir de la fin du fichier de rapport de tests
+LAST_LINES=$(tail -n 6 $FRONTEND_REPORT)
+
+# Utilisation de grep avec des expressions régulières pour extraire les valeurs
+if [[ $LAST_LINES =~ Tests:\ +([0-9]+)\ passed,\ ([0-9]+)\ total ]]; then
+  TESTS_PASSED=${BASH_REMATCH[1]}
+  TESTS_TOTAL=${BASH_REMATCH[2]}
+else
+  TESTS_PASSED=0
+  TESTS_TOTAL=0
+fi
+
+# Détermination de la couleur du badge en fonction des résultats des tests
+color="green"
+if [[ $TESTS_PASSED -lt $TESTS_TOTAL ]]; then
+  color="red"
+fi
+
+# Génération du badge SVG
+anybadge -o -l "Test Frontend" -v "$TESTS_PASSED / $TESTS_TOTAL" -c "$color" -f "cypress.svg"

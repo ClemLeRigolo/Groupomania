@@ -97,7 +97,7 @@ export default function Register() {
           <label htmlFor="password">Password:</label>
           <input
             type="password"
-            id="password"
+            id="registerPassword"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
@@ -111,7 +111,7 @@ export default function Register() {
             onChange={(event) => setConfirmPassword(event.target.value)}
           />
         </div>
-        <button onClick={handleRegister}>S inscrire</button>
+        <button onClick={handleRegister}>{'S\'inscrire'}</button>
         {errorMessage && <p>{errorMessage}</p>}
       </fieldset>
     </div>

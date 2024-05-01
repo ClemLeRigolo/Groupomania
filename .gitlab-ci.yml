@@ -32,6 +32,21 @@ test-backend:
     paths:
       - test_report.txt
 
+test-frontend:
+  stage: test
+  tags:
+    - docker
+  image: node
+  script:
+    - cd frontend
+    - npm install
+    - npm run dev &
+    - npm run cy:ci > ../cypress_report.txt || echo $?
+  artifacts:
+    when: always
+    paths:
+      - coverage_report.txt
+
 badges:
   stage: deploy
   tags:
@@ -48,6 +63,7 @@ badges:
       - "lint.svg"
       - "test.svg"
       - "coverage.svg"
+      - "cypress.svg"
   when: always
 
 
