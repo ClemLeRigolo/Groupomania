@@ -2,11 +2,14 @@ const userModel = require('../models/users.js');
 const bcrypt = require('bcrypt');
 // Ajouter ici les nouveaux require des nouveaux modèles
 const groupModel = require('../models/groups.js');
+const messageModel = require('../models/messages.js');
 // eslint-disable-next-line no-unexpected-multiline
 (async () => {
+  
   // Regénère la base de données
   await require('../models/database.js').sync({ force: true });
   console.log('Base de données créée.');
+
   // Initialise la base avec quelques données
   let passhash = await bcrypt.hash('123456', 2);
   console.log(passhash);
@@ -27,6 +30,14 @@ const groupModel = require('../models/groups.js');
   });
   await groupModel.create({
     name: 'Ensiblagues', ownerId: 2
+  });
+
+  await messageModel.create({
+    content: 'Bonjour', groupId: 1, userId: 1
+  });
+
+  await messageModel.create({
+    content: 'Salut', groupId: 2, userId: 2
   });
 
   console.log('Base de données initialisée.');
