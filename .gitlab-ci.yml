@@ -45,7 +45,7 @@ test-frontend:
   artifacts:
     when: always
     paths:
-      - cypress_report_report.txt
+      - cypress_report.txt
 
 badges:
   stage: deploy
