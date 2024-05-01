@@ -1,0 +1,26 @@
+PASS src/__tests__/api.user.test.js
+  ✓ Test if user can log in and list users (78 ms)
+  ✓ Test if en user can create an account and log in (53 ms)
+  ✓ Test if an user cant update his email (12 ms)
+  ✓ Test if an user can update his password (35 ms)
+  ✓ Test if an admin can update an user (29 ms)
+  ✓ Test if an user can create an account with an already used email (8 ms)
+  ✓ Test if an user try something with a wrong token (8 ms)
+  ✓ Test if an user try something without token (3 ms)
+  ✓ Test if an user can list his groups (16 ms)
+  ✓ Test if an user can create a group (26 ms)
+  ✓ Test get group owned by user and list the memebers (28 ms)
+  ✓ Test if an user can add a member to his group (52 ms)
+  ✓ Test if an user can remove a member from his group (50 ms)
+  ✓ Test if an user can list groups where he is a member (16 ms)
+  ✓ Test if an admin can delete an user (30 ms)
+  ✓ Test if an user can log on an unexisting account (4 ms)
+  ✓ Test if an user can create an account with a weak password (4 ms)
+  ✓ Test if an user can create an account with an invalid email (5 ms)
+  ✓ Test if an user can create an account with an invalid name (8 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        0.921 s, estimated 3 s
+Ran all test suites.
