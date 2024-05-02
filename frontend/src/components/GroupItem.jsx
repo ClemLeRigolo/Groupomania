@@ -1,3 +1,3 @@
-export function GroupItem({ group }) {
-    return <li>{group.name}</li>;
+export function GroupItem({ group, onEdit }) {
+    return <li onClick={() => onEdit(group)}>{group.name}</li>;
   }
