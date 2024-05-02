@@ -46,6 +46,7 @@ function Login() {
         return response.json();
       })
       .then((data) => {
+        console.log('Success:', data);
         setToken(data.token);
         setUser(data.name);
         setMail(email)

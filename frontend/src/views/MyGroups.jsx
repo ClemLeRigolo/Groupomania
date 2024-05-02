@@ -4,20 +4,23 @@ import { GroupList } from '../components/GroupList';
 import { CreateGroup } from '../components/CreateGroup';
 import { GroupEdit } from '../components/GroupEdit';
 import { API_URL } from '../config';
+import { GroupChat } from '../components/GroupChat';
 
 export function MyGroups() {
   const [userGroups, setUserGroups] = useState([]);
   const [adminGroups, setAdminGroups] = useState([]);
   const { token } = useContext(AuthContext); // Utilisez le contexte pour obtenir le token
   const [editingGroup, setEditingGroup] = useState(null);
+  const [selectedGroup, setSelectedGroup] = useState(null);
 
   const handleEdit = (group) => {
     setEditingGroup(group);
+    setSelectedGroup(null);
   };
 
   const handleOpenGroup = (group) => {
-    console.log(group)
     setEditingGroup(null);
+    setSelectedGroup(group);
   }
 
   useEffect(() => {
@@ -83,6 +86,7 @@ export function MyGroups() {
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>
         {editingGroup && <GroupEdit group={editingGroup} handleGroupDelete={handleGroupDelete} />}
+        {selectedGroup && <GroupChat group={selectedGroup} />}
     </>
   );
 }
