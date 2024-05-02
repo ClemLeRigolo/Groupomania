@@ -23,7 +23,8 @@ module.exports = {
       where: whereClause,
       attributes: ['id', 'name'],
     });
-    res.json({ status: true, message: 'Returning user groups', data: groups });
+    const message = user.isAdmin ? 'Returning all groups' : 'Returning user groups';
+    res.json({ status: true, message: message, data: groups });
   },
 
   async createGroup(req, res) {
@@ -31,7 +32,7 @@ module.exports = {
     // #swagger.summary = 'Create a new group'
     // #swagger.parameters['obj'] = { in: 'body', schema: { $name: 'Group Name' }}
 
-    if (!has(req.body, 'name')) {
+    if (!has(req.body, 'name') || !req.body.name) {
       throw new CodeError('You must specify the name', status.BAD_REQUEST);
     }
 
