@@ -16,6 +16,8 @@ export function MyGroups() {
   };
 
   useEffect(() => {
+    setUserGroups([])
+    setAdminGroups([])
     fetch(`${API_URL}/api/groupsmember`, {
       headers: {
         'x-access-token': `${token}` // Passez le token dans les headers
@@ -44,9 +46,7 @@ export function MyGroups() {
     })
       .then(response => response.json())
       .then(data => {
-        console.log(data);
-        const newGroup = { id: data.id, name };
-        setAdminGroups([...adminGroups, newGroup]);
+        setAdminGroups([...adminGroups, data.data]);
       });
   };
 

@@ -23,7 +23,7 @@ export default function Register() {
       return;
     }
 
-    fetch(`${API_URL}/api/users`, {
+    fetch(`${API_URL}/register`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

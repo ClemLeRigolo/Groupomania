@@ -1,22 +1,27 @@
 stages:                 # Les étapes associées au projet.
-  # - lint                # Pour la vérification statique du code 
+   - lint                # Pour la vérification statique du code 
   - build               # fabrication de l'application
   - test                # Test de l'application
   - sonarqube-check     # Analyse de la qualité du code
   - deploy              # Deploiement
 
-# lint-js:
-#   stage: lint
-#   tags:
-#     - docker
-#   image: node
-#   script:
-#     - npm install eslint
-#     - npx eslint "backend/src/**/*.js" "backend/src/*.js" > lintes_report.txt
-#   artifacts:
-#     when: always
-#     paths:
-#       - lintes_report.txt
+lint-js:
+  stage: lint
+  tags:
+    - docker
+  image: node
+  script:
+    - cd backend
+    - npm i
+    - npx eslint "src/**/*.js" "src/*.js" > ../lintes_report_back.txt
+    - cd ../frontend
+    - npm i
+    - npm run lint > ../lintes_report_front.txt
+  artifacts:
+    when: always
+    paths:
+      - lintes_report_back.txt
+      - lintes_report_front.txt
 
 test-backend:
   stage: test

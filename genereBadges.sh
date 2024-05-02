@@ -1,5 +1,5 @@
 #!/bin/bash
-LAST_LINE=$(tail -n 2 lintes_report.txt | head -n 1)
+LAST_LINE=$(tail -n 2 lintes_report_back.txt | head -n 1)
 
 # Utilisation de grep avec des expressions régulières pour extraire le nombre d'erreurs et de warnings
 if echo "$LAST_LINE" | grep -E -q "([0-9]+) errors, ([0-9]+) warnings"; then
@@ -9,6 +9,20 @@ else
   NBERR=0
   NBWARN=0
 fi
+
+LAST_LINE=$(tail -n 2 lintes_report_front.txt | head -n 1)
+
+# Utilisation de grep avec des expressions régulières pour extraire le nombre d'erreurs et de warnings
+if echo "$LAST_LINE" | grep -E -q "([0-9]+) errors, ([0-9]+) warnings"; then
+  NBERR2=$(echo "$LAST_LINE" | grep -E -o "([0-9]+) errors, ([0-9]+) warnings" | cut -d " " -f 1)
+  NBWARN2=$(echo "$LAST_LINE" | grep -E -o "([0-9]+) errors, ([0-9]+) warnings" | cut -d " " -f 3)
+else
+  NBERR2=0
+  NBWARN2=0
+fi
+
+NBERR=$(($NBERR + $NBERR2))
+NBWARN=$(($NBWARN + $NBWARN2))
 
 color="green"
 if [[ $NBERR -gt 0 ]]; then
