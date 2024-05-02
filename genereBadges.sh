@@ -83,8 +83,6 @@ FRONTEND_REPORT="cypress_report.txt"
 # Extraction des informations pertinentes à partir de la fin du fichier de rapport de tests
 LAST_LINES=$(tail -n 2 $FRONTEND_REPORT)
 
-echo "$LAST_LINES"
-
 # Extraction des tests totaux
 TESTS_TOTAL=$(echo "$LAST_LINES" | cut -d ' ' -f 41)
 
