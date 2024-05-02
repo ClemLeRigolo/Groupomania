@@ -1,8 +1,13 @@
 import { useContext } from 'react';
 import { AuthContext } from '../components/AuthContext';
+import { MyGroups } from './MyGroups';
 
 export function Accueil() {
   const { user } = useContext(AuthContext);
   console.log(user);
-  return <h1>Bienvenue, {user}!</h1>;
+  return (
+    <div>
+      <MyGroups />
+    </div>
+  );
 }
