@@ -36,13 +36,23 @@ module.exports = {
       throw new CodeError('You must specify the name', status.BAD_REQUEST);
     }
 
-    const { name } = req.body;
-
     const userId = await getConnectedUserId(req, res);
 
-    await groupModel.create({ name, ownerId: userId });
-    const groupId = await groupModel.findOne({ where: { name } });
-    res.json({ status: true, message: 'Group Created', data: { groupId }});
+    // Création du groupe
+    let group = await groupModel.create({
+      name: req.body.name,
+      ownerId: userId
+    });
+  
+    // On récupère directement l'objet créé
+    // Plutôt que de faire find par son id / nom
+    group = group.toJSON(); 
+  
+    res.json({
+      status: true, 
+      message: 'Group Created',
+      data: group
+    });
   },
 
   async listGroupMembers(req, res) {
