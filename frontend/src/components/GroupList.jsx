@@ -7,3 +7,14 @@ export function GroupList({ groups, onEdit }) {
     </ul>
   );
 }
+
+/* global PropTypes */
+
+// eslint props validation
+GroupList.propTypes = {
+  groups: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number,
+    name: PropTypes.string,
+  })).isRequired,
+  onEdit: PropTypes.func.isRequired,
+};

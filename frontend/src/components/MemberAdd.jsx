@@ -25,3 +25,14 @@ export function MemberAdd({ users, onMemberAdd }) {
     </div>
   );
 }
+
+/* global PropTypes */
+
+// eslint props validation
+MemberAdd.propTypes = {
+  users: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number,
+    name: PropTypes.string,
+  })).isRequired,
+  onMemberAdd: PropTypes.func.isRequired,
+};

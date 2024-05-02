@@ -79,3 +79,10 @@ export function GroupEdit({ group }) {
     </fieldset>
   );
 }
+
+/* global PropTypes */
+
+// eslint props validation
+GroupEdit.propTypes = {
+  group: PropTypes.object.isRequired,
+};

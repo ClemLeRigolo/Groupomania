@@ -7,3 +7,13 @@ export function MemberList({ members }) {
       </ul>
     );
   }
+
+/* global PropTypes */
+
+// eslint props validation
+MemberList.propTypes = {
+  members: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number,
+    name: PropTypes.string,
+  })).isRequired,
+};
