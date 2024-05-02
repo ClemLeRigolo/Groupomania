@@ -5,7 +5,7 @@ stages:                 # Les étapes associées au projet.
   - sonarqube-check     # Analyse de la qualité du code
   - deploy              # Deploiement
 
-lint-js:
+lint-backend:
   stage: lint
   tags:
     - docker
@@ -13,14 +13,24 @@ lint-js:
   script:
     - cd backend
     - npm install eslint
-    - npx eslint .  > lintes_report_back.txt
-    - cd ../frontend
-    - npm install eslint
-    - npx eslint . --ext js,jsx > lintes_report_front.txt
+    - npx eslint .  > ../lintes_report_back.txt
   artifacts:
     when: always
     paths:
       - lintes_report_back.txt
+
+lint-frontend:
+  stage: lint
+  tags:
+    - docker
+  image: node
+  script:
+    - cd frontend
+    - npm install eslint
+    - npx eslint . --ext js,jsx > ../lintes_report_front.txt
+  artifacts:
+    when: always
+    paths:
       - lintes_report_front.txt
 
 test-backend:
