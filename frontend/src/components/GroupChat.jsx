@@ -8,6 +8,7 @@ export function GroupChat({ group }) {
     const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
+        fetchMessages();
         const interval = setInterval(fetchMessages, 5000);
 
         return () => clearInterval(interval);
@@ -55,7 +56,7 @@ export function GroupChat({ group }) {
                     <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} ><span>{message.content}</span>{message.user.email !== mail && message.user.name}</li>
                 ))}
             </ul>
-            <input type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
+            <input id="message" type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
             <button onClick={handleNewMessage}>Envoyer</button>
         </fieldset>
     );
