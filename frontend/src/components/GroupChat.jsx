@@ -8,6 +8,12 @@ export function GroupChat({ group }) {
     const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
+        const interval = setInterval(fetchMessages, 5000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const fetchMessages = () => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
             headers: {
                 'x-access-token': `${token}`
@@ -17,7 +23,7 @@ export function GroupChat({ group }) {
         .then(data => {
             setMessages(data.data ? data.data : []);
         });
-    }, [group, token]);
+    }
 
     const handleNewMessage = () => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
