@@ -9,8 +9,6 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [mail, setMail] = useState(null);
 
-  console.log(user);
-
   return (
     <AuthContext.Provider value={{ token, setToken, user, setUser, mail, setMail }}>
       {token ? 

@@ -17,7 +17,6 @@ export function GroupEdit({ group, handleGroupDelete }) {
     })
       .then(response => response.json())
       .then(data => {
-        console.log(data);
         setMembers(data.data ? data.data : []);
         const tempMembers = data.data ? data.data : [];
         fetch(`${API_URL}/api/users`, {
@@ -64,9 +63,6 @@ export function GroupEdit({ group, handleGroupDelete }) {
         setUsers([...users, member]);
       });
   }
-
-  console.log("members",members);
-    console.log("users",users);
 
   return (
     <fieldset>

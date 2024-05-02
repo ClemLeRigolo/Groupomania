@@ -71,9 +71,6 @@ export function MyGroups() {
       });
   }
 
-  console.log("user groups",userGroups);
-  console.log("admin groups",adminGroups);
-
   return (
     <>
       <fieldset>

@@ -25,10 +25,10 @@ describe("créer un groupe et ajouter puis supprimer un membre", () => {
         cy.contains("Groupe de test").click();
 
         //on séléctionne l'utilisateur Sebastien.Viardot@grenoble-inp.org dans la comboBox
-        cy.get("#memberAdd").select("john.doe@grenoble-inp.org");
+        cy.get("#memberAdd").select("Sebastien.Viardot@grenoble-inp.fr");
         cy.get("button").contains("Ajouter").click();
 
-        cy.contains("john.doe@grenoble-inp.org");
+        cy.contains("Sebastien.Viardot@grenoble-inp.fr");
     }
     );
 
@@ -42,10 +42,10 @@ describe("créer un groupe et ajouter puis supprimer un membre", () => {
         cy.contains("Groupe de test").click();
 
         //on récupère le bouton placé dans la même ligne que l'utilisateur Sebastien.Viardot
-        cy.contains("john.doe@grenoble-inp.org").parent().find("button").click();
+        cy.contains("Sebastien.Viardot@grenoble-inp.fr").parent().find("button").click();
 
         //on vérifie que l'utilisateur n'est plus dans memberList mais il est toujours dans la comboBox
-        cy.get("#memberList").should("not.contain", "john.doe@grenoble-inp.org");
+        cy.get("#memberList").should("not.contain", "Sebastien.Viardot@grenoble-inp.fr");
     }
     );
 

@@ -31,7 +31,6 @@ export default function Register() {
         body: JSON.stringify({ name, email: registerEmail, password }),
         })
         .then((response) => {
-            console.log(response);
             if (!response.ok) {
             throw new Error('Failed to register');
             }

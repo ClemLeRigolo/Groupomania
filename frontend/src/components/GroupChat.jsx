@@ -5,6 +5,7 @@ import { API_URL } from '../config';
 export function GroupChat({ group }) {
     const [messages, setMessages] = useState([]);
     const { token, mail } = useContext(AuthContext);
+    const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
@@ -18,7 +19,27 @@ export function GroupChat({ group }) {
         });
     }, [group, token]);
 
-    console.log(messages);
+    const handleNewMessage = () => {
+        fetch(`${API_URL}/api/messages/${group.id}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'x-access-token': `${token}`
+            },
+            body: JSON.stringify({ content: newMessage })
+        })
+        .then(response => response.json())
+        .then(() => {
+            const messageToAdd = {
+                content: newMessage,
+                user: {
+                    email: mail
+                }
+            }
+            setMessages([...messages, messageToAdd]);
+            setNewMessage('');
+        });
+    }
     
     return (
         <fieldset>
@@ -28,6 +49,8 @@ export function GroupChat({ group }) {
                     <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} ><span>{message.content}</span>{message.user.email !== mail && message.user.name}</li>
                 ))}
             </ul>
+            <input type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
+            <button onClick={handleNewMessage}>Envoyer</button>
         </fieldset>
     );
     }
