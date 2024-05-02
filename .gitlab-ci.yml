@@ -12,11 +12,11 @@ lint-js:
   image: node
   script:
     - cd backend
-    - npm i
-    - npx eslint "src/**/*.js" "src/*.js" > ../lintes_report_back.txt
+    - npm install eslint
+    - npx eslint .  > lintes_report_back.txt
     - cd ../frontend
-    - npm i
-    - npx eslint . --ext js,jsx > ../lintes_report_front.txt
+    - npm install eslint
+    - npx eslint . --ext js,jsx > lintes_report_front.txt
   artifacts:
     when: always
     paths:
