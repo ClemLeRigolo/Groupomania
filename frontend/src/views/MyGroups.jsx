@@ -3,6 +3,7 @@ import { AuthContext } from '../components/AuthContext';
 import { GroupList } from '../components/GroupList';
 import { CreateGroup } from '../components/CreateGroup';
 import { GroupEdit } from '../components/GroupEdit';
+import { API_URL } from '../config';
 
 export function MyGroups() {
   const [userGroups, setUserGroups] = useState([]);
@@ -15,7 +16,7 @@ export function MyGroups() {
   };
 
   useEffect(() => {
-    fetch('https://tpbackendhippoclem.osc-fr1.scalingo.io/api/groupsmember', {
+    fetch(`${API_URL}/api/groupsmember`, {
       headers: {
         'x-access-token': `${token}` // Passez le token dans les headers
       }
@@ -23,7 +24,7 @@ export function MyGroups() {
       .then(response => response.json())
       .then(data => setUserGroups(data.data));
 
-    fetch('https://tpbackendhippoclem.osc-fr1.scalingo.io/api/mygroups', {
+    fetch(`${API_URL}/api/mygroups`, {
       headers: {
         'x-access-token': `${token}` // Passez le token dans les headers
       }
@@ -33,7 +34,7 @@ export function MyGroups() {
   }, [token]); // Ajoutez token comme dépendance pour que useEffect se déclenche à nouveau lorsque le token change
 
   const handleNewGroupCreate = (name) => {
-    fetch('https://tpbackendhippoclem.osc-fr1.scalingo.io/api/mygroups', {
+    fetch(`${API_URL}/api/mygroups`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

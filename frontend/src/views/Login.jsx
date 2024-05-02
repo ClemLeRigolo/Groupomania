@@ -1,5 +1,6 @@
 import { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../components/AuthContext';
+import { API_URL } from '../config';
 
 function Login() {
   const { setToken, setUser, mail } = useContext(AuthContext);
@@ -31,7 +32,7 @@ function Login() {
       return;
     }
 
-    fetch('https://tpbackendhippoclem.osc-fr1.scalingo.io/login', {
+    fetch(`${API_URL}/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

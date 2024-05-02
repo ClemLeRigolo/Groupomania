@@ -1,5 +1,6 @@
 import { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../components/AuthContext';
+import { API_URL } from '../config';
 
 export default function Register() {
     const { setMail } = useContext(AuthContext);
@@ -22,7 +23,7 @@ export default function Register() {
       return;
     }
 
-    fetch('https://tpbackendhippoclem.osc-fr1.scalingo.io/api/users', {
+    fetch(`${API_URL}/api/users`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

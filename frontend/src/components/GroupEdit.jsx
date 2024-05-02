@@ -3,6 +3,7 @@ import { useState, useEffect, useContext } from 'react';
 import { MemberAdd } from './MemberAdd';
 import { MemberList } from './MemberList';
 import { AuthContext } from './AuthContext';
+import { API_URL } from '../config';
 
 export function GroupEdit({ group }) {
   const [users, setUsers] = useState([]);
@@ -10,7 +11,7 @@ export function GroupEdit({ group }) {
   const { token } = useContext(AuthContext);
 
   useEffect(() => {
-    fetch(`https://tpbackendhippoclem.osc-fr1.scalingo.io/api/mygroups/${group.id}`, {
+    fetch(`${API_URL}/${group.id}`, {
       headers: {
         'x-access-token': `${token}`
       }
@@ -19,7 +20,7 @@ export function GroupEdit({ group }) {
       .then(data => {
         setMembers(data.data ? data.data : []);
         const tempMembers = data.data ? data.data : [];
-        fetch('https://tpbackendhippoclem.osc-fr1.scalingo.io/api/users', {
+        fetch(`${API_URL}/api/users`, {
             headers: {
                 'x-access-token': `${token}`
             }
@@ -35,7 +36,7 @@ export function GroupEdit({ group }) {
   }, [group, token]);
 
   const handleMembersChange = (member) => {
-    fetch(`https://tpbackendhippoclem.osc-fr1.scalingo.io/api/mygroups/${group.id}/${member.id}`, {
+    fetch(`${API_URL}/api/mygroups/${group.id}/${member.id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -51,7 +52,7 @@ export function GroupEdit({ group }) {
   }
 
   const handleMemberDelete = (member) => {
-    fetch(`https://tpbackendhippoclem.osc-fr1.scalingo.io/api/mygroups/${group.id}/${member.id}`, {
+    fetch(`${API_URL}/api/mygroups/${group.id}/${member.id}`, {
       method: 'DELETE',
       headers: {
         'x-access-token': `${token}`
