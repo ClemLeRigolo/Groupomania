@@ -1,19 +1,9 @@
-export function MemberList({ members }) {
+export function MemberList({ members, onMemberDelete }) {
     return (
       <ul>
         {members && members.map(member => (
-          <li key={member.id}>{member.name}</li>
+          <li key={member.id}>{member.email} <button onClick={() => onMemberDelete(member)}>Supprimer</button></li>
         ))}
       </ul>
     );
   }
-
-/* global PropTypes */
-
-// eslint props validation
-MemberList.propTypes = {
-  members: PropTypes.arrayOf(PropTypes.shape({
-    id: PropTypes.number,
-    name: PropTypes.string,
-  })).isRequired,
-};

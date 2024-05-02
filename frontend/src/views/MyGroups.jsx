@@ -15,6 +15,11 @@ export function MyGroups() {
     setEditingGroup(group);
   };
 
+  const handleOpenGroup = (group) => {
+    console.log(group)
+    setEditingGroup(null);
+  }
+
   useEffect(() => {
     setUserGroups([])
     setAdminGroups([])
@@ -58,9 +63,9 @@ export function MyGroups() {
       <fieldset>
         <legend>Mes groupes</legend>
         <h4>Ceux dont je suis membre</h4>
-        <GroupList groups={userGroups} onEdit={handleEdit} />
+        <GroupList groups={userGroups} onEdit={handleOpenGroup}/>
         <hr />
-        <h4>Ceux dont je suis admin</h4>
+        <h4>{'Ceux que j\'administre'}</h4>
         <GroupList groups={adminGroups} onEdit={handleEdit} />
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>

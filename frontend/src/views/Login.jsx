@@ -3,7 +3,7 @@ import { AuthContext } from '../components/AuthContext';
 import { API_URL } from '../config';
 
 function Login() {
-  const { setToken, setUser, mail } = useContext(AuthContext);
+  const { setToken, setUser, mail, setMail } = useContext(AuthContext);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState(''); // New state for error message
@@ -48,6 +48,7 @@ function Login() {
       .then((data) => {
         setToken(data.token);
         setUser(data.name);
+        setMail(email)
         setErrorMessage(''); // Clear error message on successful login
       })
       .catch((error) => {

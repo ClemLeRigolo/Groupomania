@@ -21,10 +21,3 @@ export function CreateGroup({ onGroupCreate }) {
     </form>
   );
 }
-
-/* global PropTypes */
-
-// eslint props validation
-CreateGroup.propTypes = {
-  onGroupCreate: PropTypes.func.isRequired,
-};

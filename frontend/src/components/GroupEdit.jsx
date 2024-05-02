@@ -1,4 +1,3 @@
-// GroupEdit.jsx
 import { useState, useEffect, useContext } from 'react';
 import { MemberAdd } from './MemberAdd';
 import { MemberList } from './MemberList';
@@ -11,13 +10,14 @@ export function GroupEdit({ group }) {
   const { token } = useContext(AuthContext);
 
   useEffect(() => {
-    fetch(`${API_URL}/${group.id}`, {
+    fetch(`${API_URL}/api/mygroups/${group.id}`, {
       headers: {
         'x-access-token': `${token}`
       }
     })
       .then(response => response.json())
       .then(data => {
+        console.log(data);
         setMembers(data.data ? data.data : []);
         const tempMembers = data.data ? data.data : [];
         fetch(`${API_URL}/api/users`, {
@@ -79,10 +79,3 @@ export function GroupEdit({ group }) {
     </fieldset>
   );
 }
-
-/* global PropTypes */
-
-// eslint props validation
-GroupEdit.propTypes = {
-  group: PropTypes.object.isRequired,
-};

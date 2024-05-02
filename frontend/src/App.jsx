@@ -4,7 +4,6 @@ import Login from './views/Login';
 import { Accueil } from './views/Accueil';
 import Register from './views/Register';
 
-
 export default function App() {
   const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);

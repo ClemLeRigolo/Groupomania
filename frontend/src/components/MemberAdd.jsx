@@ -21,18 +21,7 @@ export function MemberAdd({ users, onMemberAdd }) {
           <option key={user.id} value={user.id}>{user.name}</option>
         ))}
       </select>
-      <button onClick={handleAddClick}>Add member</button>
+      <button onClick={handleAddClick}>Ajouter</button>
     </div>
   );
 }
-
-/* global PropTypes */
-
-// eslint props validation
-MemberAdd.propTypes = {
-  users: PropTypes.arrayOf(PropTypes.shape({
-    id: PropTypes.number,
-    name: PropTypes.string,
-  })).isRequired,
-  onMemberAdd: PropTypes.func.isRequired,
-};
