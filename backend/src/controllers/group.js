@@ -41,7 +41,8 @@ module.exports = {
     const userId = await getConnectedUserId(req, res);
 
     await groupModel.create({ name, ownerId: userId });
-    res.json({ status: true, message: 'Group Created' });
+    const groupId = await groupModel.findOne({ where: { name } });
+    res.json({ status: true, message: 'Group Created', data: { groupId }});
   },
 
   async listGroupMembers(req, res) {
