@@ -13,14 +13,14 @@ lint-js:
   script:
     - cd backend
     - npm i
-    - npx eslint "src/**/*.js" "src/*.js" > ../lintes_report_back.txt
+    - npx eslint "src/**/*.js" "src/*.js"
     - cd ../frontend
     - npm i
-    - npm run lint
+    - npm run lint > ../lintes_report_front.txt
   artifacts:
     when: always
     paths:
-      - lintes_report_back.txt
+      - lintes_report_front.txt
 
 test-backend:
   stage: test
