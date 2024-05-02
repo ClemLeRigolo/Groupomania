@@ -119,7 +119,13 @@ sonarqube-report:
     - update-ca-certificates
     - keytool -import -trustcacerts -file /usr/local/share/ca-certificates/loupanov-ca.pem  -alias sonarqube -keystore "$JAVA_HOME/lib/security/cacerts" -storepass changeit -noprompt
   script:
-    - sonar-scanner -X # Lance l'analyse distante du projet
+    - sonar-scanner -D"sonar.projectKey=${CI_PROJECT_ID}" -D"sonar.sources=." -D"sonar.login=${SONAR_TOKEN}"
+  variables:
+    SONAR_REPORT: ""
+  environment:
+    name: "SonarQube Analysis"
   allow_failure: true
+  after_script:
+    - "if [[ \"$SONAR_REPORT\" = *\"A\"* ]]; then echo \"Maintenabilité OK\"; else echo \"Maintenabilité KO\"; exit 1; fi"
   only:
     - main
