@@ -144,3 +144,16 @@ sonarqube-report:
     - "if [[ \"$SONAR_REPORT\" = *\"A\"* ]]; then echo \"Maintenabilité OK\"; else echo \"Maintenabilité KO\"; exit 1; fi"
   only:
     - main
+
+pages: # Job de mise en ligne du frontend de production sur les pages du projet
+  stage: deploy
+  image: node
+  script:
+    - mkdir public # Création du répertoire du frontend de production
+    - cd frontend  # On se place dans le répertoire des sources du frontend
+    - npm i # On installe les paquets nécessaires
+    - npm run build # Et on génère les fichiers de production
+    - cp -rf dist/* ../public/ # Qui sont copiés dans le répertoire dédié
+  artifacts: # On précise que le répertoire des pages doit être conservé une fois le job terminé
+    paths:
+      - public
