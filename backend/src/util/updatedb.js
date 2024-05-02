@@ -8,11 +8,9 @@ const messageModel = require('../models/messages.js');
   
   // Regénère la base de données
   await require('../models/database.js').sync({ force: true });
-  console.log('Base de données créée.');
 
   // Initialise la base avec quelques données
   let passhash = await bcrypt.hash('123456', 2);
-  console.log(passhash);
   await userModel.create({
     name: 'Sebastien Viardot', email: 'Sebastien.Viardot@grenoble-inp.fr', passhash, isAdmin: true
   });
@@ -20,9 +18,13 @@ const messageModel = require('../models/messages.js');
   // Ajouter ici le code permettant d'initialiser par défaut la base de donnée
 
   passhash = await bcrypt.hash('Azerty1234!', 2);
-  console.log(passhash);
   await userModel.create({
     name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: false
+  });
+
+  passhash = await bcrypt.hash('Azerty1234!', 2);
+  await userModel.create({
+    name: 'Clement Correnoz', email: 'clement.correnoz@grenoble-inp.org', passhash, isAdmin: false
   });
 
   await groupModel.create({ 
@@ -39,6 +41,4 @@ const messageModel = require('../models/messages.js');
   await messageModel.create({
     content: 'Salut', groupId: 2, userId: 2
   });
-
-  console.log('Base de données initialisée.');
 })();
