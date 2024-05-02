@@ -15,10 +15,10 @@ export function MemberAdd({ users, onMemberAdd }) {
 
   return (
     <div>
-      <select value={selectedUser} onChange={handleUserChange}>
+      <select id="memberAdd" value={selectedUser} onChange={handleUserChange}>
         <option value="">Select user</option>
         {users.map(user => (
-          <option key={user.id} value={user.id}>{user.name}</option>
+          <option key={user.id} value={user.id}>{user.email}</option>
         ))}
       </select>
       <button onClick={handleAddClick}>Ajouter</button>

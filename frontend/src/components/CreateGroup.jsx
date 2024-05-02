@@ -16,7 +16,7 @@ export function CreateGroup({ onGroupCreate }) {
 
   return (
     <form onSubmit={handleNewGroupSubmit}>
-      <input type="text" value={newGroupName} onChange={handleNewGroupChange} placeholder="Nom du nouveau groupe" />
+      <input type="text" id="groupName" value={newGroupName} onChange={handleNewGroupChange} placeholder="Nom du nouveau groupe" />
       <button type="submit">Créer</button>
     </form>
   );

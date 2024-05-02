@@ -4,7 +4,7 @@ import { MemberList } from './MemberList';
 import { AuthContext } from './AuthContext';
 import { API_URL } from '../config';
 
-export function GroupEdit({ group }) {
+export function GroupEdit({ group, handleGroupDelete }) {
   const [users, setUsers] = useState([]);
   const [members, setMembers] = useState([]);
   const { token } = useContext(AuthContext);
@@ -76,6 +76,8 @@ export function GroupEdit({ group }) {
       <h4>Liste des membres</h4>
       <hr />
       <MemberList members={members} onMemberDelete={handleMemberDelete} />
+      <hr />
+      <button onClick={() => handleGroupDelete(group)} >Supprimer le groupe</button>
     </fieldset>
   );
 }

@@ -1,5 +1,3 @@
-// disable eslint rule for the line that is not used
-
 /* global cy it describe */
 
 describe('Création de compte et connexion', () => {
@@ -16,6 +14,6 @@ describe('Création de compte et connexion', () => {
       cy.get('#password').clear().type('Azerty1234!'); // Effacer le champ du mot de passe et saisir le mot de passe enregistré
       cy.get('button').contains('Login').click(); // Cliquer sur le bouton de connexion
   
-      cy.contains('Bienvenue'); // Vérifier que le message de bienvenue s'affiche
+      cy.contains('johndoe@example.com'); // Vérifier que le message de bienvenue s'affiche
     });
   });

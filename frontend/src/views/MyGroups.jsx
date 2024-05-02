@@ -55,6 +55,19 @@ export function MyGroups() {
       });
   };
 
+  const handleGroupDelete = (group) => {
+    fetch(`${API_URL}/api/mygroups/${group.id}`, {
+      method: 'DELETE',
+      headers: {
+        'x-access-token': `${token}`
+      }
+    })
+      .then(() => {
+        setAdminGroups(adminGroups.filter(g => g.id !== group.id));
+        setEditingGroup(null);
+      });
+  }
+
   console.log("user groups",userGroups);
   console.log("admin groups",adminGroups);
 
@@ -69,7 +82,7 @@ export function MyGroups() {
         <GroupList groups={adminGroups} onEdit={handleEdit} />
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>
-        {editingGroup && <GroupEdit group={editingGroup} />}
+        {editingGroup && <GroupEdit group={editingGroup} handleGroupDelete={handleGroupDelete} />}
     </>
   );
 }
