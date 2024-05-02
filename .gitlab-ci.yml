@@ -16,12 +16,11 @@ lint-js:
     - npx eslint "src/**/*.js" "src/*.js" > ../lintes_report_back.txt
     - cd ../frontend
     - npm i
-    - npm run lint > ../lintes_report_front.txt
+    - npm run lint
   artifacts:
     when: always
     paths:
       - lintes_report_back.txt
-      - lintes_report_front.txt
 
 test-backend:
   stage: test
