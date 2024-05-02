@@ -261,3 +261,20 @@ test('Test if an user can create an account with an invalid name', async () => {
   expect(response.statusCode).toBe(400);
   expect(response.body.message).toBe('Validation error: Validation is on name failed');
 });
+
+test('Test if an user can create an account with an already used email', async () => {
+  const response = await request(app)
+    .post('/api/users')
+    .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password:'1m02P@SsF0rt!' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('Validation error');
+});
+
+//Test route non valide
+test('Test if an user can access an invalid route', async () => {
+  const response = await request(app)
+    .get('/api/invalid')
+    .set('x-access-token', 'token');
+  expect(response.statusCode).toBe(404);
+  expect(response.body.message).toBe('Endpoint Not Found');
+});
