@@ -19,7 +19,7 @@ test('Test if user can log in and list users', async () => {
 
 test('Test if en user can create an account and log in', async () => {
   let response = await request(app)
-    .post('/api/users')
+    .post('/register')
     .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
   expect(response.statusCode).toBe(200);
   expect(response.body.message).toBe('User Added');
@@ -74,7 +74,7 @@ test('Test if an admin can update an user', async () => {
 
 test('Test if an user can create an account with an already used email', async () => {
   const response = await request(app)
-    .post('/api/users')
+    .post('/register')
     .send({ name: 'John Trois', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
   expect(response.statusCode).toBe(400);
   expect(response.body.message).toBe('Validation error');
@@ -113,6 +113,19 @@ test('Test if an user can list his groups', async () => {
   expect(response.body.message).toBe('Returning user groups');
 });
 
+test('Test if an admin can list all groups', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  response = await request(app)
+    .get('/api/mygroups')
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning all groups');
+});
+
 test('Test if an user can create a group', async () => {
   let response = await request(app)
     .post('/login')
@@ -127,7 +140,22 @@ test('Test if an user can create a group', async () => {
   expect(response.body.message).toBe('Group Created');
 });
 
-test('Test get group owned by user and list the memebers', async () => {
+//Create group withou name
+test('Test if an user can create a group without name', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  response = await request(app)
+    .post('/api/mygroups')
+    .set('x-access-token', response.body.token)
+    .send({ name: '' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('You must specify the name');
+});
+
+test('Test get group owned by user and list the members', async () => {
   let response = await request(app)
     .post('/login')
     .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
@@ -217,6 +245,21 @@ test('Test if an user can list groups where he is a member', async () => {
   expect(response.body.message).toBe('Returning groups current user is in');
 });
 
+//test delete group
+test('Test if an user can delete a group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+
+  response = await request(app)
+    .delete(`/api/mygroups/${3}`)
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Group deleted');
+});
+
 test('Test if an admin can delete an user', async () => {
   let response = await request(app)
     .post('/login')
@@ -240,7 +283,7 @@ test('Test if an user can log on an unexisting account', async () => {
 
 test('Test if an user can create an account with a weak password', async () => {
   const response = await request(app)
-    .post('/api/users')
+    .post('/register')
     .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password: '123456' });
   expect(response.statusCode).toBe(400);
   expect(response.body.message).toBe('Weak password!');
@@ -248,7 +291,7 @@ test('Test if an user can create an account with a weak password', async () => {
 
 test('Test if an user can create an account with an invalid email', async () => {
   const response = await request(app)
-    .post('/api/users')
+    .post('/register')
     .send({ name: 'John Doe', email: 'john.doe', password: '1m02P@SsF0rt!' });
   expect(response.statusCode).toBe(400);
   expect(response.body.message).toBe('Validation error: Validation isEmail on email failed');
@@ -256,7 +299,7 @@ test('Test if an user can create an account with an invalid email', async () => 
 
 test('Test if an user can create an account with an invalid name', async () => {
   const response = await request(app)
-    .post('/api/users')
+    .post('/register')
     .send({ name: 'John Doe!', email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!' });
   expect(response.statusCode).toBe(400);
   expect(response.body.message).toBe('Validation error: Validation is on name failed');
@@ -264,7 +307,7 @@ test('Test if an user can create an account with an invalid name', async () => {
 
 test('Test if an user can create an account with an already used email', async () => {
   const response = await request(app)
-    .post('/api/users')
+    .post('/register')
     .send({ name: 'John Doe', email: 'john.doe@grenoble-inp.org', password:'1m02P@SsF0rt!' });
   expect(response.statusCode).toBe(400);
   expect(response.body.message).toBe('Validation error');
@@ -273,8 +316,77 @@ test('Test if an user can create an account with an already used email', async (
 //Test route non valide
 test('Test if an user can access an invalid route', async () => {
   const response = await request(app)
-    .get('/api/invalid')
+    .get('/invalid')
     .set('x-access-token', 'token');
   expect(response.statusCode).toBe(404);
   expect(response.body.message).toBe('Endpoint Not Found');
+});
+
+//Test create message
+test('Test if an user can create a message', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+
+  const gid = 1;
+  response = await request(app)
+    .post(`/api/messages/${gid}`)
+    .set('x-access-token', response.body.token)
+    .send({ content: 'Hello' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Message Created');
+}
+);
+
+//Test create message sans contenu
+test('Test if an user can create an empty message', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+
+  const gid = 1;
+  response = await request(app)
+    .post(`/api/messages/${gid}`)
+    .set('x-access-token', response.body.token)
+    .send({ content: '' });
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('You must specify the content');
+}
+);
+
+
+//Test lister messages d'un groupe
+test('Test if an user can list messages of a group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+
+  const gid = 1;
+  response = await request(app)
+    .get(`/api/messages/${gid}`)
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning group messages');
+});
+
+//Test lister messages d'un groupe inexistant
+test('Test if an user can list messages of a not existing group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'Sebastien.Viardot@grenoble-inp.fr', password: '123456' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+
+  const gid = -1;
+  response = await request(app)
+    .get(`/api/messages/${gid}`)
+    .set('x-access-token', response.body.token);
+  expect(response.statusCode).toBe(404);
+  expect(response.body.message).toBe('Group not found');
 });

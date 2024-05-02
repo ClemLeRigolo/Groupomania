@@ -9,11 +9,6 @@ function verifyToken(req, res, next) {
   const token = req.headers['x-access-token'];
   console.log(token);
 
-  if (req.originalUrl === '/api/users' && req.method === 'POST') {
-    console.log(`no token needed for ${req.method} ${req.originalUrl}`);
-    return next();
-  }
-
   if (!token) {
     return res.status(403).json({ message: 'Token non fourni' });
   }
@@ -107,35 +102,35 @@ async function verifyGroupOwner(req, res, next, gid) {
 }
 
 //Middleware de vérification de l'appartenance à un groupe
-async function verifyGroupMembership(req, res, next, gid) {
-  const token = req.headers['x-access-token'];
-  const userEmail = jws.decode(token).payload;
-  console.log('gid!!!!', gid);
-  try {
-    const user = await userModel.findOne({ where: { email: userEmail } });
+// async function verifyGroupMembership(req, res, next, gid) {
+//   const token = req.headers['x-access-token'];
+//   const userEmail = jws.decode(token).payload;
+//   console.log('gid!!!!', gid);
+//   try {
+//     const user = await userModel.findOne({ where: { email: userEmail } });
     
-    if (!user) {
-      return res.status(401).json({ message: 'Utilisateur non trouvé' });
-    }
+//     if (!user) {
+//       return res.status(401).json({ message: 'Utilisateur non trouvé' });
+//     }
     
-    const group = await groupModel.findOne({ where: { id: gid } });
+//     const group = await groupModel.findOne({ where: { id: gid } });
     
-    if (!group) {
-      return res.status(404).json({ message: 'Groupe non trouvé' });
-    }
+//     if (!group) {
+//       return res.status(404).json({ message: 'Groupe non trouvé' });
+//     }
     
-    const isMember = group.members.some((member) => member.id === user.id);
+//     const isMember = group.members.some((member) => member.id === user.id);
     
-    if (!isMember) {
-      return res.status(403).json({ message: 'Accès refusé. Vous n\'êtes pas membre de ce groupe' });
-    }
+//     if (!isMember) {
+//       return res.status(403).json({ message: 'Accès refusé. Vous n\'êtes pas membre de ce groupe' });
+//     }
     
-    next();
-  } catch (error) {
-    console.error('Erreur lors de la vérification de l\'appartenance au groupe :', error);
-    return res.status(500).json({ message: 'Une erreur s\'est produite lors de la vérification de l\'appartenance au groupe' });
-  }
-}
+//     next();
+//   } catch (error) {
+//     console.error('Erreur lors de la vérification de l\'appartenance au groupe :', error);
+//     return res.status(500).json({ message: 'Une erreur s\'est produite lors de la vérification de l\'appartenance au groupe' });
+//   }
+// }
 
 async function verifyOwnershipOrMembership(req, res, next, gid) {
   //use verifyGroupOwner and verifyGroupMembership

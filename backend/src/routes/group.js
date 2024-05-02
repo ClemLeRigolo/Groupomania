@@ -4,9 +4,6 @@ const group = require('../controllers/group.js');
 
 const { verifyToken, verifyGroupOwner, verifyOwnershipOrMembership } = require('./auth.js');
 
-// Middleware de vérification du token
-router.use(verifyToken);
-
 // Routes nécessitant un token
 router.get('/api/mygroups', group.listUserGroups);
 router.post('/api/mygroups', group.createGroup);
