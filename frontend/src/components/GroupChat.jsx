@@ -1,6 +1,9 @@
 import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { API_URL } from '../config';
+import '../style/chat.css';
+import { formatTimestamp } from '../utils/helpers.js';
+
 
 export function GroupChat({ group }) {
     const [messages, setMessages] = useState([]);
@@ -49,11 +52,15 @@ export function GroupChat({ group }) {
     }
     
     return (
-        <fieldset>
+        <fieldset className='chat-container'>
             <legend>{'Discussion sur le groupe '}<span>{group.name}</span></legend>
             <ul id="chat">
                 {messages.map((message, index) => (
-                    <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} ><span>{message.content}</span>{message.user.email !== mail && message.user.name}</li>
+                    <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} >
+                            <span className='message-author'>{message.user.email !== mail && message.user.name.split(' ')[0]}</span>
+                            <span className='message-content'>{message.content}</span>
+                            <span className='message-date'>{formatTimestamp(message.createdAt)}</span>
+                    </li>
                 ))}
             </ul>
             <input id="message" type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />

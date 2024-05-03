@@ -1,0 +1,57 @@
+.chat-container{
+    width: 70%;
+}
+
+#chat{
+    list-style: none;
+}
+
+.my-message, .other-message{
+    display: inline-block;
+    word-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+.my-message{
+    text-align: right;
+    color:#f1f0f0;
+}
+
+.other-message{
+    text-align: left;
+}
+
+.message-content{
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.my-message .message-content{
+    background-color: #008437;
+    margin-left: auto;
+}
+
+.other-message .message-content{
+    background-color: #f1f0f0;
+    margin-right: auto;
+}
+
+.other-message .message-author{
+    color: forestgreen;
+    margin-left: 10px;
+}
+
+.other-message .message-date{
+    margin-left: 10px;
+}
+
+.my-message .message-date{
+    margin-right: 10px;
+}
+
+.message-date{
+    color: #000;
+    font-size: 0.8em;
+}
