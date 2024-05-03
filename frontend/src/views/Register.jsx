@@ -1,6 +1,7 @@
 import { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { API_URL } from '../config';
+import '../style/register.css';
 
 export default function Register() {
     const { setMail } = useContext(AuthContext);
@@ -72,9 +73,9 @@ export default function Register() {
   }, [registerEmail, password, confirmPassword]);
 
   return (
-    <div>
+    <div className="register-container">
       <fieldset>
-        <legend>Pas encore de compte Enregistrez vous</legend>
+        <legend>Pas encore de compte ? Enregistrez vous</legend>
         <div>
           <label htmlFor="name">Nom:</label>
           <input

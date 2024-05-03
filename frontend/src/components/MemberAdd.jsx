@@ -14,14 +14,14 @@ export function MemberAdd({ users, onMemberAdd }) {
   };
 
   return (
-    <div>
+    <div className='add-member-div'>
       <select id="memberAdd" value={selectedUser} onChange={handleUserChange}>
         <option value="">Select user</option>
         {users.map(user => (
           <option key={user.id} value={user.id}>{user.email}</option>
         ))}
       </select>
-      <button onClick={handleAddClick}>Ajouter</button>
+      <button onClick={handleAddClick} className='member-add'>Ajouter</button>
     </div>
   );
 }

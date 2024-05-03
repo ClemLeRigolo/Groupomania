@@ -1,0 +1,115 @@
+.app-container {
+    display: flex;
+    margin: 1%;
+    width: 98%;
+    height: 90%;
+  }
+
+/* Style pour la section "Mes groupes" */
+.groups-container {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 30%;
+    height: 90%;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  .groups-container legend {
+    font-weight: bold;
+  }
+  
+  .groups-container h4 {
+    margin-bottom: 10px;
+    margin-top: 0;
+  }
+  
+  /* Style pour la liste de groupes */
+  .groups-list {
+    margin: 0;
+    padding: 0;
+    height: 44%;
+    border-bottom: #ccc 1px solid;
+    margin-bottom: 2%;
+  }
+
+  .groups-container ul {
+    list-style-type: none;
+    padding: 0;
+    overflow-y: scroll;
+    margin: 0;
+    max-height: 85%;
+  }
+  
+  .groups-container li {
+    margin-bottom: 10px;
+  }
+  
+  /* Style pour l'édition' */
+  .edit-container {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    width: 40%;
+    height: 90%;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .edit-container legend {
+    font-weight: bold;
+  }
+
+  .edit-container .add-member-div {
+    display: flex;
+  }
+
+  .edit-container select {
+    width: 80%;
+    padding: 2%;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .member-add {
+    width: 20%;
+    background-color: #008437;
+    color: #fff;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: all ease-in-out 0.3s;
+  }
+
+  .member-add:hover {
+    opacity: 0.8;
+  }
+  
+  /* Style pour le formulaire de création de groupe */
+  .create-group-form {
+    margin-top: 10px;
+    display: flex;
+  }
+  
+  .create-group-input {
+    width: 80%;
+    padding: 2%;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+  }
+  
+  .create-group-button {
+    background-color: #008437;
+    width: 15%;
+    color: #fff;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    transition: all ease-in-out 0.3s;
+  }
+
+  .create-group-button:hover {
+    opacity: 0.8;
+  }

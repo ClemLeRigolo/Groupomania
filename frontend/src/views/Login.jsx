@@ -1,6 +1,7 @@
 import { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { API_URL } from '../config';
+import '../style/login.css';
 
 function Login() {
   const { setToken, setUser, mail, setMail } = useContext(AuthContext);
@@ -58,10 +59,10 @@ function Login() {
   };
 
   return (
-    <div>
+    <div className="login-container">
       <fieldset>
         <legend>Se Connecter</legend>
-        <div>
+        <div className='input-field'>
           <label htmlFor="email">Email:</label>
           <input
             type="email"
@@ -70,7 +71,7 @@ function Login() {
             onChange={handleEmailChange}
           />
         </div>
-        <div>
+        <div className='input-field'>
           <label htmlFor="password">Password:</label>
           <input
             type="password"

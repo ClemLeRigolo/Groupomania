@@ -5,6 +5,7 @@ import { CreateGroup } from '../components/CreateGroup';
 import { GroupEdit } from '../components/GroupEdit';
 import { API_URL } from '../config';
 import { GroupChat } from '../components/GroupChat';
+import '../style/myGroups.css'
 
 export function MyGroups() {
   const [userGroups, setUserGroups] = useState([]);
@@ -72,18 +73,21 @@ export function MyGroups() {
   }
 
   return (
-    <>
-      <fieldset>
+    <div className='app-container'>
+      <fieldset className='groups-container'>
         <legend>Mes groupes</legend>
-        <h4>Ceux dont je suis membre</h4>
-        <GroupList groups={userGroups} onEdit={handleOpenGroup}/>
-        <hr />
-        <h4>{'Ceux que j\'administre'}</h4>
-        <GroupList groups={adminGroups} onEdit={handleEdit} />
+        <div className='groups-list'>
+          <h4>Ceux dont je suis membre</h4>
+          <GroupList groups={userGroups} onEdit={handleOpenGroup}/>
+        </div>
+        <div className='groups-list'>
+          <h4>{'Ceux que j\'administre'}</h4>
+          <GroupList groups={adminGroups} onEdit={handleEdit} />
+        </div>
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>
         {editingGroup && <GroupEdit group={editingGroup} handleGroupDelete={handleGroupDelete} />}
         {selectedGroup && <GroupChat group={selectedGroup} />}
-    </>
+    </div>
   );
 }

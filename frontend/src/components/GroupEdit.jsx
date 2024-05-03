@@ -65,7 +65,7 @@ export function GroupEdit({ group, handleGroupDelete }) {
   }
 
   return (
-    <fieldset>
+    <fieldset className='edit-container'>
       <legend>{'Administration '}<span>{group.name}</span></legend>
       <MemberAdd users={users} onMemberAdd={handleMembersChange} />
       <hr />

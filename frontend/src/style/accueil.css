@@ -1,0 +1,30 @@
+.info-user {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.info-user * {
+    background-color: thistle;
+    margin: 0;
+}
+
+.info-user span {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.interface {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.accueil-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+}

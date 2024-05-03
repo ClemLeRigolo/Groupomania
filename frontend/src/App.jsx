@@ -3,6 +3,7 @@ import { AuthContext } from './components/AuthContext';
 import Login from './views/Login';
 import { Accueil } from './views/Accueil';
 import Register from './views/Register';
+import './App.css';
 
 export default function App() {
   const [token, setToken] = useState(null);
@@ -13,10 +14,10 @@ export default function App() {
     <AuthContext.Provider value={{ token, setToken, user, setUser, mail, setMail }}>
       {token ? 
         <Accueil /> : 
-        <>
+        <div className='log-container'>
           <Login /> 
           <Register />
-        </>}
+        </div>}
     </AuthContext.Provider>
   );
 }

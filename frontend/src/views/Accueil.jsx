@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { MyGroups } from './MyGroups';
+import '../style/accueil.css';
 
 export function Accueil() {
   const { mail } = useContext(AuthContext);
@@ -11,9 +12,9 @@ export function Accueil() {
   }
 
   return (
-    <div>
-      <p>{mail}|<span onClick={handleLogout}>[Se déconnecter]</span></p>
-      <MyGroups />
+    <div className='accueil-container'>
+      <div className='info-user'><p>{mail} |</p><span onClick={handleLogout}>[Se déconnecter]</span></div>
+      <div className='interface'><MyGroups /></div>
     </div>
   );
 }
