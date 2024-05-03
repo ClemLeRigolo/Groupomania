@@ -68,12 +68,11 @@ export function GroupEdit({ group, handleGroupDelete }) {
     <fieldset className='edit-container'>
       <legend>{'Administration '}<span>{group.name}</span></legend>
       <MemberAdd users={users} onMemberAdd={handleMembersChange} />
-      <hr />
       <h4>Liste des membres</h4>
-      <hr />
       <MemberList members={members} onMemberDelete={handleMemberDelete} />
-      <hr />
-      <button onClick={() => handleGroupDelete(group)} >Supprimer le groupe</button>
+      <div className='group-actions'>
+      <button className='delete-group' onClick={() => handleGroupDelete(group)} >Supprimer le groupe</button>
+      </div>
     </fieldset>
   );
 }
