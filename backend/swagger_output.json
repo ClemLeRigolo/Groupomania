@@ -389,6 +389,35 @@
         }
       }
     },
+    "/api/groupsmember/{gid}": {
+      "delete": {
+        "tags": [
+          "Groups"
+        ],
+        "summary": "Leave group",
+        "description": "",
+        "parameters": [
+          {
+            "name": "gid",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Group ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/api/mygroups/{gid}": {
       "get": {
         "tags": [

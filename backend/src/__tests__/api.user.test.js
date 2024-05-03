@@ -232,6 +232,41 @@ test('Test if an user can remove a member from his group', async () => {
   expect(response.body.message).toBe('User ' + uid + ' removed from group ' + gid);
 });
 
+test('Test if an user can leave an unexisting group', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  const token = response.body.token;
+  response = await request(app)
+    .delete(`/api/groupsmember/${-1}`)
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(404);
+  expect(response.body.message).toBe('Group not found');
+});
+
+test('Test if an user can leave a group where he is not a member', async () => {
+  let response = await request(app)
+    .post('/login')
+    .send({ email: 'john.doe@grenoble-inp.org', password: '1m02P@SsF0rt!2' });
+  expect(response.statusCode).toBe(200);
+  expect(response.body).toHaveProperty('token');
+  const token = response.body.token;
+  response = await request(app)
+    .get('/api/mygroups')
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(200);
+  expect(response.body.message).toBe('Returning user groups');
+  expect(response.body.data.length).toBeGreaterThan(0);
+  const gid = response.body.data[0].id;
+  response = await request(app)
+    .delete(`/api/groupsmember/${gid}`)
+    .set('x-access-token', token);
+  expect(response.statusCode).toBe(400);
+  expect(response.body.message).toBe('User not in group');
+});
+
 test('Test if an user can list groups where he is a member', async () => {
   let response = await request(app)
     .post('/login')
