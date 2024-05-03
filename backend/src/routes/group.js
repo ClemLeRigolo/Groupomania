@@ -8,6 +8,7 @@ const { verifyToken, verifyGroupOwner, verifyOwnershipOrMembership } = require('
 router.get('/api/mygroups', group.listUserGroups);
 router.post('/api/mygroups', group.createGroup);
 router.get('/api/groupsmember', group.listMemberGroups);
+router.delete('/api/groupsmember/:gid', group.leaveGroup);
 
 // Pour le Middleware de vérification du propriétaire du groupe, on doit le définir à l'intérieur de la route
 // car on a besoin de l'ID du groupe pour vérifier si l'utilisateur est bien le propriétaire du groupe
