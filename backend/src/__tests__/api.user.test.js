@@ -289,7 +289,7 @@ test('Test if an user can delete a group', async () => {
   expect(response.body).toHaveProperty('token');
 
   response = await request(app)
-    .delete(`/api/mygroups/${3}`)
+    .delete(`/api/mygroups/${6}`)
     .set('x-access-token', response.body.token);
   expect(response.statusCode).toBe(200);
   expect(response.body.message).toBe('Group deleted');
