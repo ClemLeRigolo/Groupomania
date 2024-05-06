@@ -4,6 +4,9 @@ import Login from './views/Login';
 import { Accueil } from './views/Accueil';
 import Register from './views/Register';
 import './App.css';
+import io from 'socket.io-client';
+import { API_URL } from './config';
+const socket = io(API_URL);
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || null);

@@ -3,19 +3,30 @@ import { AuthContext } from '../components/AuthContext';
 import { API_URL } from '../config';
 import '../style/chat.css';
 import { formatTimestamp } from '../utils/helpers.js';
-
+import io from 'socket.io-client';
+const socket = io(API_URL);
 
 export function GroupChat({ group }) {
+
     const [messages, setMessages] = useState([]);
     const { token, mail } = useContext(AuthContext);
     const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
         fetchMessages();
-        const interval = setInterval(fetchMessages, 5000);
 
-        return () => clearInterval(interval);
+        // Ancienne méthode pour rafraîchir les messages
+        // const interval = setInterval(fetchMessages, 5000);
+
+        // return () => clearInterval(interval);
     }, [group]);
+
+    socket.on('new message', (data) => {
+        if (data.groupId === group.id && data.user !== mail){
+            fetchMessages();
+        }
+
+    });
 
     const fetchMessages = () => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
@@ -56,6 +67,12 @@ export function GroupChat({ group }) {
             }
             setMessages([...messages, messageToAdd]);
             setNewMessage('');
+
+            socket.emit('Message sent', {
+                user: mail,
+                groupId: group.id
+            });
+
         });
     }
     
@@ -71,9 +88,9 @@ export function GroupChat({ group }) {
                     </li>
                 ))}
             </ul>
-            <div class="form_container">
-                <form class="form">
-                    <input type="text" class="form__field" placeholder="Envoyer un message" 
+            <div className="form_container">
+                <form className="form">
+                    <input type="text" className="form__field" placeholder="Envoyer un message" 
                         value={newMessage} 
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={handleKeyDown}/>

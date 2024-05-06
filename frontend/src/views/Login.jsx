@@ -2,6 +2,9 @@ import { useState, useContext, useEffect } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { API_URL } from '../config';
 import '../style/login.css';
+import io from 'socket.io-client';
+
+const socket = io(API_URL);
 
 function Login() {
   const { setToken, setUser, mail, setMail, setIsAdmin } = useContext(AuthContext);
@@ -44,6 +47,7 @@ function Login() {
         if (!response.ok) {
           throw new Error('Failed to login');
         }
+        socket.emit('connected user', email);
         return response.json();
       })
       .then((data) => {
@@ -61,6 +65,7 @@ function Login() {
         console.error('Error:', error);
         setErrorMessage('Failed to login. Please check your email and password.');
       });
+
   };
 
   return (
