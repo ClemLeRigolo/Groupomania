@@ -7,7 +7,7 @@
         "setup": "npm install && npm run doc && npm run updatedb",
         "updatedb": "rm -f ${DB:=bd.sqlite} && node src/util/updatedb.js",
         "doc": "node src/util/swagger.js",
-        "start": "if [ \"$INSTANCE_ID\" = \"1\" ]; then npm run doc && npm run updatedb && node src/server.js; else node src/server.js; fi",
+        "start": "npm run doc && npm run updatedb  && node src/server.js",
         "startdev": "npm run doc && nodemon src/server.js",
         "test": "DB=bdtest.sqlite npm run updatedb && DB=bdtest.sqlite jest --coverage"
     },
