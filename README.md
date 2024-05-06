@@ -198,8 +198,27 @@ Nous avons utilisé Cypress pour les tests d'intégration du frontend. Nous avon
 
 ## Intégration + déploiement (/3)
 
+Nous avons mis en place une intégration continue avec Gitlab CI/CD. A chaque push sur la branche `main`, la syntaxe est vérifiée par le lint et les tests sont lancés. Si ces 2 étapes passent, le backend et le frontend sont déployés sur Scalingo.
+Nous avons également mis en place un vérification avec SonarQube pour vérifier la qualité du code et des badges pour afficher les résultats des tests sur la page du projet.
 
+## Installation en local
 
-## Installation
+### Prérequis
 
-Donner les éléments pour installer l'application sur une machine nue à partir de votre dépôt
+- Node.js
+- npm
+- SQLite
+
+### Mise en place
+
+1. Cloner le dépôt
+2. Installer les dépendances du backend : `cd backend && npm install`
+3. Installer les dépendances du frontend : `cd frontend && npm install`
+
+### Lancement
+
+1. Lancer le backend : `cd backend && npm run startdev`
+2. Lancer le frontend : `cd frontend && npm run dev`
+
+Se rendre sur `http://localhost:3000` pour accéder à l'application.
+
