@@ -29,6 +29,14 @@ export function GroupChat({ group }) {
         });
     }
 
+    const handleKeyDown = (event) => {
+        if (event.keyCode === 13) {
+          event.preventDefault(); // Empêche le comportement par défaut de la touche "Entrée" (par exemple, soumettre le formulaire)
+          if(newMessage === '') return;
+          handleNewMessage();
+        }
+      };
+
     const handleNewMessage = () => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
             method: 'POST',
@@ -63,8 +71,15 @@ export function GroupChat({ group }) {
                     </li>
                 ))}
             </ul>
-            <input id="message" type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
-            <button onClick={handleNewMessage}>Envoyer</button>
+            <div class="form_container">
+                <form class="form">
+                    <input type="text" class="form__field" placeholder="Envoyer un message" 
+                        value={newMessage} 
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        onKeyDown={handleKeyDown}/>
+                    {/* <button type="button" onClick={handleNewMessage} class="btn btn--primary btn--inside uppercase">Envoyer</button> */}
+                </form>
+            </div>
         </fieldset>
     );
     }
