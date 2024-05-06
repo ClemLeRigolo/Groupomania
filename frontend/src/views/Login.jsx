@@ -48,9 +48,13 @@ function Login() {
       })
       .then((data) => {
         setToken(data.token);
+        localStorage.setItem('token', data.token); // Stockage du jeton dans le localStorage
         setUser(data.name);
+        localStorage.setItem('user', data.name); // Stockage du nom de l'utilisateur dans le localStorage
         setMail(email)
+        localStorage.setItem('mail', email); // Stockage de l'email dans le localStorage
         setIsAdmin(data.isAdmin);
+        localStorage.setItem('isAdmin', data.isAdmin); // Stockage du statut admin dans le localStorage
         setErrorMessage(''); // Clear error message on successful login
       })
       .catch((error) => {
