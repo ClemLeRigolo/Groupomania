@@ -1,6 +1,5 @@
 const userModel = require('../models/users.js');
 const bcrypt = require('bcrypt');
-// Ajouter ici les nouveaux require des nouveaux modèles
 const groupModel = require('../models/groups.js');
 const messageModel = require('../models/messages.js');
 // eslint-disable-next-line no-unexpected-multiline
@@ -11,28 +10,67 @@ const messageModel = require('../models/messages.js');
 
   // Initialise la base avec quelques données
   let passhash = await bcrypt.hash('123456', 2);
-  await userModel.create({
+  const user1 = await userModel.create({
     name: 'Sebastien Viardot', email: 'Sebastien.Viardot@grenoble-inp.fr', passhash, isAdmin: true
   });
 
   // Ajouter ici le code permettant d'initialiser par défaut la base de donnée
 
-  passhash = await bcrypt.hash('Azerty1234!', 2);
-  await userModel.create({
+  passhash = await bcrypt.hash('Azerty1234!',2);
+  const user2 = await userModel.create({
     name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: false
   });
 
-  passhash = await bcrypt.hash('Azerty1234!', 2);
-  await userModel.create({
+  const user3 = await userModel.create({
     name: 'Clement Correnoz', email: 'clement.correnoz@grenoble-inp.org', passhash, isAdmin: false
   });
 
-  await groupModel.create({ 
+  const user4 = await userModel.create({
+    name: 'Gavril Loyer', email: 'gavril.loyer@grenoble-inp.org', passhash, isAdmin: false
+  });
+
+  const user5 = await userModel.create({
+    name: 'Alexis Sanson', email: 'alexis.sanson@grenoble-inp.org', passhash, isAdmin: false
+  });
+
+  const user6 = await userModel.create({
+    name: 'Manuel Selva', email: 'manuel.selva@grenoble-inp.fr', passhash, isAdmin: false
+  });
+
+  const user7 = await userModel.create({
+    name: 'Jean Valjean', email: 'jean.valjean@grenoble-inp.org', passhash, isAdmin: false
+  });
+
+  const GroupeViardot = await groupModel.create({ 
     name: 'GroupeViardot', ownerId: 1
   });
-  await groupModel.create({
+  GroupeViardot.addUser(user1);
+  GroupeViardot.addUser(user2);
+  GroupeViardot.addUser(user3);
+  const Ensiblagues = await groupModel.create({
     name: 'Ensiblagues', ownerId: 2
   });
+  Ensiblagues.addUser(user2);
+  Ensiblagues.addUser(user3);
+  const Gamimag = await groupModel.create({
+    name: 'Gamimag', ownerId: 4
+  });
+  Gamimag.addUser(user2);
+  Gamimag.addUser(user3);
+  Gamimag.addUser(user5);
+  Gamimag.addUser(user4);
+  const BPI = await groupModel.create({
+    name: 'BPI', ownerId: 6
+  });
+  BPI.addUser(user6);
+  BPI.addUser(user7);
+  const Ensimag = await groupModel.create({
+    name: 'Groupe de l\'Ensimag', ownerId: 3
+  });
+  Ensimag.addUser(user3);
+  Ensimag.addUser(user2);
+  Ensimag.addUser(user5);
+  Ensimag.addUser(user4);
 
   await messageModel.create({
     content: 'Bonjour', groupId: 1, userId: 1
@@ -41,4 +79,9 @@ const messageModel = require('../models/messages.js');
   await messageModel.create({
     content: 'Salut', groupId: 2, userId: 2
   });
+
+  await messageModel.create({
+    content: 'Salut à tous, j organise une lan prochainement n hésitez pas à vous inscrire', groupId: 3, userId: 4
+  });
+
 })();
