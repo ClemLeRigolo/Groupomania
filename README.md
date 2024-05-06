@@ -156,7 +156,16 @@ User "1" -- "n"  Group : create and own
 
 #### Architecture de votre code
 
-Indiquer ici l'organisation de votre code. Et les choix faits pour le backend.
+![Architecture](archi.drawio.png)
+
+Le backend est structuré en 3 parties principales :
+
+- `controllers` : contient les fonctions qui gèrent les requêtes HTTP
+- `models` : contient les modèles de données
+- `routes` : contient les routes de l'API
+
+Il communique avec une base de données PostgreSQL via l'ORM Sequelize.
+Cette base de données hébergée sur Scalingo contient 3 tables : `users`, `groups` et `messages`.
 
 ### Gestion des rôles et droits
 
@@ -164,22 +173,32 @@ Expliquer ici les différents rôles mis en place, et comment ils sont gérés d
 
 - Coté backend
 
+Dans le backend, nous avons mis en place un middleware `verifyToken` qui vérifie que le token d'accès fourni dans la requête est valide.
+
+Nous avons également mis en place un middleware `verifyAdmin` qui vérifie que l'utilisateur est un administrateur ainsi `verifyOwnershipOrMembership` qui vérifie que l'utilisateur est soit membre soit propriétaire du groupe.
+
+
+
 - Coté frontend
+
+Dans le frontend, nous avons mis en place un hook `useAuth` qui permet de stocker les informations de l'utilisateur connecté et de gérer la connexion/déconnexion.
 
 
 ## Test
 
 ### Backend
 
-Décrivez les tests faits au niveau du backend, leur couverture.
+Nous avons mis en place des tests unitaires pour les fonctions du backend. Nous avons utilisé le framework Jest pour les tests unitaires couplé à Supertest.
+
+Nous sommes parvenus à obtenir une couverture de 94.59% pour les fonctions du backend.
 
 ### Frontend
 
-Décrivez les tests faits au niveau du backend, leur couverture.
+Nous avons utilisé Cypress pour les tests d'intégration du frontend. Nous avons écrit des tests pour les fonctionnalités de connexion, d'inscription et de création de groupe.
 
 ## Intégration + déploiement (/3)
 
-Décrivez ici les éléments mis en place au niveau de l'intégration continue 
+
 
 ## Installation
 
