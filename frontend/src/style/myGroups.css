@@ -43,7 +43,18 @@
   }
   
   .groups-container li {
-    margin-bottom: 10px;
+    padding: 5px 0;
+    cursor: pointer;
+    border-bottom: solid 1px #ccc;
+    transition: all ease-in-out 0.3s;
+  }
+
+  .groups-container li:first-child {
+    border-top: solid 1px #ccc;
+  }
+
+  .groups-container li:hover {
+    background-color: #f9f9f9;
   }
   
   /* Style pour l'édition' */
@@ -77,6 +88,9 @@
 
   .member-add {
     width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-color: #008437;
     color: #fff;
     padding: 5px 10px;
@@ -84,6 +98,10 @@
     border-radius: 0 4px 4px 0;
     cursor: pointer;
     transition: all ease-in-out 0.3s;
+  }
+
+  .member-add *:first-child {
+    margin-left: 10px;
   }
 
   .member-add:hover {
@@ -120,6 +138,9 @@
 
   .edit-container .delete-member {
     background-color: #f44336;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     color: #fff;
     padding: 5px 10px;
     border: none;

@@ -4,7 +4,7 @@ import { API_URL } from '../config';
 import '../style/login.css';
 
 function Login() {
-  const { setToken, setUser, mail, setMail } = useContext(AuthContext);
+  const { setToken, setUser, mail, setMail, setIsAdmin } = useContext(AuthContext);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState(''); // New state for error message
@@ -50,6 +50,7 @@ function Login() {
         setToken(data.token);
         setUser(data.name);
         setMail(email)
+        setIsAdmin(data.isAdmin);
         setErrorMessage(''); // Clear error message on successful login
       })
       .catch((error) => {

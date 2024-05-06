@@ -18,11 +18,11 @@ const messageModel = require('../models/messages.js');
 
   passhash = await bcrypt.hash('Azerty1234!',2);
   const user2 = await userModel.create({
-    name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: false
+    name: 'Hippolyte Bergeon', email: 'hippolyte.bergeon-jouvencon@grenoble-inp.org', passhash, isAdmin: true
   });
 
   const user3 = await userModel.create({
-    name: 'Clement Correnoz', email: 'clement.correnoz@grenoble-inp.org', passhash, isAdmin: false
+    name: 'Clement Correnoz', email: 'clement.correnoz@grenoble-inp.org', passhash, isAdmin: true
   });
 
   const user4 = await userModel.create({

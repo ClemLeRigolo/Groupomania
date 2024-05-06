@@ -78,11 +78,11 @@ export function MyGroups() {
         <legend>Mes groupes</legend>
         <div className='groups-list'>
           <h4>Ceux dont je suis membre</h4>
-          <GroupList groups={userGroups} onEdit={handleOpenGroup}/>
+          <GroupList groups={userGroups} onEdit={handleOpenGroup} moderate={false} />
         </div>
         <div className='groups-list'>
           <h4>{'Ceux que j\'administre'}</h4>
-          <GroupList groups={adminGroups} onEdit={handleEdit} />
+          <GroupList groups={adminGroups} onEdit={handleEdit} moderate={true} />
         </div>
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>

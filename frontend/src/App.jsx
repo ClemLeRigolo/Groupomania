@@ -9,9 +9,10 @@ export default function App() {
   const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);
   const [mail, setMail] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   return (
-    <AuthContext.Provider value={{ token, setToken, user, setUser, mail, setMail }}>
+    <AuthContext.Provider value={{ token, setToken, user, setUser, mail, setMail, isAdmin, setIsAdmin }}>
       {token ? 
         <Accueil /> : 
         <div className='log-container'>

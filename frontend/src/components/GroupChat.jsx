@@ -15,7 +15,7 @@ export function GroupChat({ group }) {
         const interval = setInterval(fetchMessages, 5000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [group]);
 
     const fetchMessages = () => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
