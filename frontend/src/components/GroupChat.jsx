@@ -1,8 +1,8 @@
 import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../components/AuthContext';
-import { API_URL } from '../config';
 import '../style/chat.css';
 import { formatTimestamp } from '../utils/helpers.js';
+import { API_URL } from '../config';
 import io from 'socket.io-client';
 const socket = io(API_URL);
 

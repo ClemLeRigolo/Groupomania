@@ -26,6 +26,9 @@ io.on('connection', (socket) => {
   socket.on('Message sent', (data) => {
     socket.broadcast.emit('new message', data);
   });
+  socket.on('group member changed', (data) => {
+    socket.broadcast.emit('refresh memberlist', data);
+  });
   socket.on('disconnected user', () => {
     console.log('L utilisateur ', data,' s est déconnecté');
   });
