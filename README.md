@@ -171,6 +171,9 @@ User "1" -- "n"  Group : create and own
 
 ![Architecture](images/archi.drawio.png)
 
+Notre application suit la structuration [3-tiers](https://fr.wikipedia.org/wiki/Architecture_trois_tiers).
+Nous avons un frontend en React qui communique avec un backend en Node.js via des requêtes HTTP. Le frontend est structuré en composants React qui gèrent l'affichage et les interactions avec l'utilisateur.*
+
 Le backend est structuré en 3 parties principales :
 
 - `controllers` : contient les fonctions qui gèrent les requêtes HTTP
