@@ -12,7 +12,8 @@ describe("envoyer un message", () => {
         cy.contains("Ensiblagues").click();
 
         cy.get("#message").type("Ceci est un message de test");
-        cy.get("button").contains("Envoyer").click();
+        //Appuyer sur la touche "Entrée" pour envoyer le message
+        cy.get("#message").type("{enter}");
 
         cy.contains("Ceci est un message de test");
     }
