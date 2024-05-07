@@ -76,7 +76,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     return () => {
       socket.disconnect();
     };
-  }, [token,fetchGroups]); // Ajoutez token comme dépendance pour que useEffect se déclenche à nouveau lorsque le token change
+  }, [token, fetchGroups, mail]); // Ajoutez token comme dépendance pour que useEffect se déclenche à nouveau lorsque le token change
 
   const handleNewGroupCreate = (name) => {
     fetch(`${API_URL}/api/mygroups`, {
