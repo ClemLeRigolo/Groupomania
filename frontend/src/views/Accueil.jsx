@@ -8,7 +8,6 @@ import { MdAdminPanelSettings } from "react-icons/md";
 import { API_URL } from '../config';
 import io from 'socket.io-client';
 let socket = io(API_URL);
-import logo from 'https://groupomania.osc-fr1.scalingo.io/frontend/groupomania.png';
 
 export function Accueil() {
   const { mail, isAdmin, user } = useContext(AuthContext);
@@ -26,7 +25,7 @@ export function Accueil() {
     <div className='accueil-container'>
       <div className='header'>
         <div className='title'>
-          <img src={logo}/><h1> Groupomania</h1>
+          <img src='https://groupomania.osc-fr1.scalingo.io/frontend/groupomania.png'/><h1> Groupomania</h1>
         </div>
         <div className='icons'>
           {isAdmin && (
