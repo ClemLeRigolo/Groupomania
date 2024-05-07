@@ -7,7 +7,7 @@ import { FaUser } from "react-icons/fa";
 import { MdAdminPanelSettings } from "react-icons/md";
 
 export function Accueil() {
-  const { mail, isAdmin } = useContext(AuthContext);
+  const { mail, isAdmin, user } = useContext(AuthContext);
   const [adminPageOpen, setAdminPageOpen] = useState(false);
 
   const handleLogout = () => {
@@ -34,6 +34,19 @@ export function Accueil() {
         </div>
       </div>
       <div className='interface'><MyGroups adminPageOpen={adminPageOpen} setAdminPageOpen={setAdminPageOpen} /></div>
+      <div className='footer'>
+        <div className='icons-footer'>
+          {isAdmin && (
+            <span className='admin-btn' onClick={() => setAdminPageOpen(!adminPageOpen)}><MdAdminPanelSettings /></span>
+          )}
+          <div className='info-user'>
+             <FaUser /> {user}
+          </div>
+          <div className='logout' onClick={handleLogout}>
+            <MdLogout />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

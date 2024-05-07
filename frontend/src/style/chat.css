@@ -19,6 +19,8 @@
     list-style: none;
     height: 75%;
     overflow: auto;
+    margin: 0;
+    padding: 0;
 }
 
 .my-message, .other-message{
@@ -118,4 +120,14 @@
 
 .form__field::placeholder {
     color: #a3a3a3;
+}
+
+@media screen and (max-width: 768px) {
+    .chat-container{
+        width: 100%;
+    }
+    .form__field {
+        width: 80vw;
+    }
+    
 }

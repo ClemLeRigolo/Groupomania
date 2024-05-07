@@ -6,17 +6,6 @@ import '../style/adminPage.css';
 import { FaEdit } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
 
-const customStyles = {
-    content: {
-      top: '50%',
-      left: '50%',
-      right: 'auto',
-      bottom: 'auto',
-      marginRight: '-50%',
-      transform: 'translate(-50%, -50%)',
-    },
-  };
-
 export function AdminPage() {
     const { token } = useContext(AuthContext);
     const [users, setUsers] = useState([]);
@@ -160,7 +149,8 @@ export function AdminPage() {
         <Modal 
             isOpen={isEditing} 
             onRequestClose={() => setIsEditing(false)}
-            style={customStyles}
+            className={'modal'}
+            overlayClassName="overlay"
         >
             <h2>{'Modifier l\'utilisateur'} {initialFormData.name}</h2>
             {/* ... formulaire pour éditer l'utilisateur ... */}

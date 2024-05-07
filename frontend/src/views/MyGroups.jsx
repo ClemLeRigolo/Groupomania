@@ -79,7 +79,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
 
   return (
     <div className='app-container'>
-      <fieldset className='groups-container'>
+      <fieldset className={`groups-container ${(!editingGroup && !selectedGroup && !adminPageOpen) ? 'active' : ''}`}>
         <legend>Mes groupes</legend>
         <div className='groups-list'>
           <h4>Ceux dont je suis membre</h4>

@@ -201,3 +201,30 @@
   .create-group-button:hover {
     opacity: 0.8;
   }
+
+@media screen and (max-width: 768px) {
+    .app-container {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+  
+    .groups-container {
+      width: 100%;
+      margin: 0;
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .edit-container {
+      width: 100%;
+      margin: 0;
+    }
+
+    .edit-container ul {
+      padding-top: 10px;
+    }
+}

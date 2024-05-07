@@ -1,13 +1,12 @@
 .admin-container {
-    display: flex;
-    flex-direction: column;
-    width: 70%;
-    height: 90%;
+    margin-bottom: 20px;
+    padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
+    width: 70%;
+    max-width: 70%;
+    height: 90%;
     box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
-    padding: 10px;
-    overflow: scroll;
 }
 
 .admin-container legend {
@@ -102,4 +101,49 @@
     padding: 5px;
     margin: 5px 0;
     margin-bottom: 15px;
+}
+
+.modal {
+    width: 50%;
+    position: relative;
+    padding: 20px;
+    background-color: white;
+    border-radius: 4px;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-right: 0 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 100vw;
+}
+
+@media screen and (max-width: 768px){
+    .admin-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .admin-container td:not(:nth-child(2)):not(:nth-last-child(1)):not(:nth-last-child(2)),
+    .admin-container th {
+        display: none;
+    }
+
+    .admin-container td {
+        width: 10%;
+    }
+
+    .modal {
+        width: 90%;
+        margin: 0 1%;
+    }
 }
