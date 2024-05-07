@@ -18,6 +18,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   const { token, mail } = useContext(AuthContext); // Utilisez le contexte pour obtenir le token
   const [editingGroup, setEditingGroup] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
+  const [connectedUsers, setConnectedUsers] = useState([]);
 
   const handleEdit = (group) => {
     setEditingGroup(group);
@@ -56,6 +57,13 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     fetchGroups();
 
     socket = io(API_URL); // Remplacez par l'URL de votre serveur
+
+    socket.emit('get connected users');
+
+    socket.on('connected users list', (data) => {
+      console.log('Liste connectés:', data);
+      setConnectedUsers(data);
+    });
 
     socket.on('new group', (data) => {
       console.log('New group', data);
@@ -132,7 +140,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
         </fieldset>
         {editingGroup && !adminPageOpen && <GroupEdit group={editingGroup} handleGroupDelete={() => handleGroupDelete(editingGroup)} />}
         {selectedGroup && !adminPageOpen && <GroupChat group={selectedGroup} />}
-        {selectedGroup && !adminPageOpen && <UserList group={selectedGroup} />}
+        {selectedGroup && !adminPageOpen && <UserList group={selectedGroup} connectedUsers={connectedUsers} />}
         {adminPageOpen && <AdminPage />}
     </div>
   );

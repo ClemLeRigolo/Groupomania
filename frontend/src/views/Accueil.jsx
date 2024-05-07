@@ -6,14 +6,20 @@ import { MdLogout } from "react-icons/md";
 import { FaUser } from "react-icons/fa";
 import { MdAdminPanelSettings } from "react-icons/md";
 import logo from '../../public/groupomania.png';
+import { API_URL } from '../config';
+import io from 'socket.io-client';
+let socket = io(API_URL);
 
 export function Accueil() {
   const { mail, isAdmin, user } = useContext(AuthContext);
   const [adminPageOpen, setAdminPageOpen] = useState(false);
 
   const handleLogout = () => {
+    console.log('Déconnexion');
+    socket.emit('disconnected user', mail);
     localStorage.removeItem('token');
     window.location.reload();
+    socket.disconnect();
   }
 
   return (
