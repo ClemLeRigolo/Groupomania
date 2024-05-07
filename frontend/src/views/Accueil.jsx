@@ -5,6 +5,7 @@ import '../style/accueil.css';
 import { MdLogout } from "react-icons/md";
 import { FaUser } from "react-icons/fa";
 import { MdAdminPanelSettings } from "react-icons/md";
+import logo from '../../public/groupomania.png';
 
 export function Accueil() {
   const { mail, isAdmin, user } = useContext(AuthContext);
@@ -19,7 +20,7 @@ export function Accueil() {
     <div className='accueil-container'>
       <div className='header'>
         <div className='title'>
-          <img src='/groupomania.png'/><h1> Groupomania</h1>
+          <img src={logo}/><h1> Groupomania</h1>
         </div>
         <div className='icons'>
           {isAdmin && (
