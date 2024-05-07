@@ -152,6 +152,8 @@ sonarqube-report:
     name: "SonarQube Analysis"
   allow_failure: true
   after_script:
+  #echo $SONAR_REPORT
+    - echo "SonarQube report: $SONAR_REPORT"
     - "if [[ \"$SONAR_REPORT\" = *\"A\"* ]]; then echo \"Maintenabilité OK\"; else echo \"Maintenabilité KO\"; exit 1; fi"
   only:
     - main
