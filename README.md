@@ -111,13 +111,24 @@ header {- Alice@aol.fr | [Se déconnecter] }
 
 ### Captures d'écran
 
-A compléter
+#### Version PC
+
+| Vue login | Vue admin groupe |
+|:---:|:---:|
+| <img src="images/login_pc.png" width="100%" height="50%"> | <img src="images/groupManagement_pc.png" width="100%" height="50%"> 
+
+| Vue chat | Vue admin utilisateurs |
+|:---:|:---:|
+| <img src="images/groupChat_pc.png" width="100%"> | <img src="images/usersManagement_pc.png" width="100%"> |
+
+#### Version mobile
+
+<img src="images/groups_mobile.png" width="20%" height="20%">
 
 ### API mise en place
 
-Donner le lien vers la documentation swagger et/ou faire un tableau récapitulant l'API
-
-A compléter
+La documentation de l'API est disponible à l'adresse suivante : [https://groupomania.osc-fr1.scalingo.io/doc/](https://groupomania.osc-fr1.scalingo.io/doc/)  
+Ou en local à l'adresse suivante : [http://localhost:3000/doc/](http://localhost:3000/doc)
 
 ## Architecture du code
 
@@ -129,7 +140,6 @@ Indiquer ici l'organisation de votre code. Et les choix faits pour le frontend.
 
 #### Schéma de votre base de donnée
 
-A modifier/compléter...
 
 ```plantuml
 class User{
@@ -156,7 +166,7 @@ User "1" -- "n"  Group : create and own
 
 #### Architecture de votre code
 
-![Architecture](archi.drawio.png)
+![Architecture](images/archi.drawio.png)
 
 Le backend est structuré en 3 parties principales :
 
@@ -214,6 +224,7 @@ Nous avons également mis en place un vérification avec SonarQube pour vérifie
 1. Cloner le dépôt
 2. Installer les dépendances du backend : `cd backend && npm install`
 3. Installer les dépendances du frontend : `cd frontend && npm install`
+4. Modifier le fichier `frontend/config.js` pour indiquer l'URL du backend (localhost:3000 par défaut)
 
 ### Lancement
 
@@ -221,4 +232,8 @@ Nous avons également mis en place un vérification avec SonarQube pour vérifie
 2. Lancer le frontend : `cd frontend && npm run dev`
 
 Se rendre sur `http://localhost:3000` pour accéder à l'application.
+
+## Version en ligne
+
+L'application est disponible en ligne à l'adresse suivante : [https://groupomania.osc-fr1.scalingo.io/frontend/](https://groupomania.osc-fr1.scalingo.io/frontend/)
 
