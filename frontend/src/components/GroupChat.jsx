@@ -5,6 +5,7 @@ import { formatTimestamp } from '../utils/helpers.js';
 import { API_URL } from '../config';
 import io from 'socket.io-client';
 const socket = io(API_URL);
+import { IoSend } from "react-icons/io5";
 
 export function GroupChat({ group }) {
 
@@ -102,7 +103,7 @@ export function GroupChat({ group }) {
                         value={newMessage} 
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={handleKeyDown}/>
-                    {/* <button type="button" onClick={handleNewMessage} class="btn btn--primary btn--inside uppercase">Envoyer</button> */}
+                    <button type="button" onClick={handleNewMessage} className="btn btn--primary btn--inside uppercase"><IoSend /></button>
                 </form>
             </div>
         </fieldset>
