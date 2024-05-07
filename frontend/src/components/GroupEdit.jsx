@@ -1,17 +1,17 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useCallback } from 'react';
 import { MemberAdd } from './MemberAdd';
 import { MemberList } from './MemberList';
 import { AuthContext } from './AuthContext';
 import { API_URL } from '../config';
 import io from 'socket.io-client';
-const socket = io(API_URL);
+let socket;
 
 export function GroupEdit({ group, handleGroupDelete }) {
   const [users, setUsers] = useState([]);
   const [members, setMembers] = useState([]);
   const { token } = useContext(AuthContext);
 
-  useEffect(() => {
+  const fetchUsers = useCallback(() => {
     fetch(`${API_URL}/api/mygroups/${group.id}`, {
       headers: {
         'x-access-token': `${token}`
@@ -34,12 +34,25 @@ export function GroupEdit({ group, handleGroupDelete }) {
                 setUsers(filteredUsers);
             });
             });
-  }, [group, token]);
+  }, [token, group.id]);
 
-  socket.on('refresh memberlist', (data) => {
-    console.log('refresh memberlist',data);
-    //Rafraichir la liste des membres hein, puisque j'ai essayé mais ça la foutait mal
-  });
+  useEffect(() => {
+    fetchUsers();
+
+    socket = io(API_URL);
+
+    socket.on('new member list', (data) => {
+      console.log('New member list', data);
+      if (data.groupId === group.id) {
+        fetchUsers();
+      }
+    }
+    );
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [group, token, fetchUsers]);
 
   const handleMembersChange = (member) => {
     fetch(`${API_URL}/api/mygroups/${group.id}/${member.id}`, {
@@ -51,6 +64,7 @@ export function GroupEdit({ group, handleGroupDelete }) {
     })
       .then(response => response.json())
       .then(() => {
+        socket.emit('members change', { groupId: group.id, member: member});
         setMembers([...members, member]);
         const updatedUsers = users.filter(u => u.id !== member.id);
         setUsers(updatedUsers);
@@ -65,6 +79,7 @@ export function GroupEdit({ group, handleGroupDelete }) {
       }
     })
       .then(() => {
+        socket.emit('members change', { groupId: group.id, member: member});
         const updatedMembers = members.filter(m => m.id !== member.id);
         setMembers(updatedMembers);
         setUsers([...users, member]);

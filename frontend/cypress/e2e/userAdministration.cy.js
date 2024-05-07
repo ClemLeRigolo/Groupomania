@@ -1,3 +1,5 @@
+/* global cy it describe */
+
 describe("Modifier un utilisateur", () => {
     it("connexion à un compte et modification d'un utilisateur", () => {
         cy.visit("http://localhost:5173");

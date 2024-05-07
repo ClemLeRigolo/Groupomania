@@ -4,7 +4,7 @@ import '../style/chat.css';
 import { formatTimestamp } from '../utils/helpers.js';
 import { API_URL } from '../config';
 import io from 'socket.io-client';
-const socket = io(API_URL);
+let socket;
 import { IoSend } from "react-icons/io5";
 
 export function GroupChat({ group }) {
@@ -39,14 +39,21 @@ export function GroupChat({ group }) {
         // const interval = setInterval(fetchMessages, 5000);
 
         // return () => clearInterval(interval);
-    }, [group,fetchMessages]);
 
-    socket.on('new message', (data) => {
-        if (data.groupId === group.id && data.user !== mail){
-            fetchMessages();
-        }
+        socket = io(API_URL);
 
-    });
+        socket.on('new message', (data) => {
+            console.log('New message', data);
+            if (data.groupId === group.id && data.user !== mail){
+                fetchMessages();
+            }
+    
+        });
+
+        return () => {
+            socket.disconnect();
+          };
+    }, [group,fetchMessages, mail]);
 
     const handleKeyDown = (event) => {
         if (event.keyCode === 13) {
@@ -71,7 +78,8 @@ export function GroupChat({ group }) {
                 content: newMessage,
                 user: {
                     email: mail
-                }
+                },
+                createdAt: new Date()
             }
             setMessages([...messages, messageToAdd]);
             setNewMessage('');
@@ -80,7 +88,10 @@ export function GroupChat({ group }) {
                 user: mail,
                 groupId: group.id
             });
-            scrollMessages();
+
+            setTimeout(() => {
+                scrollMessages();
+              }, 10);
 
         });
     }

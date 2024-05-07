@@ -21,16 +21,22 @@ const io = socketIo(server, {
 
 io.on('connection', (socket) => {
   socket.on('connected user', (data) => {
-    console.log('L utilisateur ', data, ' s est connecté');
+    console.info('L utilisateur ', data, ' s est connecté');
   });
   socket.on('Message sent', (data) => {
     socket.broadcast.emit('new message', data);
   });
-  socket.on('group member changed', (data) => {
-    socket.broadcast.emit('refresh memberlist', data);
-  });
   socket.on('disconnected user', (data) => {
-    console.log('L utilisateur ', data,' s est déconnecté');
+    console.info('L utilisateur ', data,' s est déconnecté');
+  });
+  socket.on('group added', (data) => {
+    socket.broadcast.emit('new group', data);
+  });
+  socket.on('group deleted', (data) => {
+    socket.broadcast.emit('group removed', data);
+  });
+  socket.on('members change', (data) => {
+    socket.broadcast.emit('new member list', data);
   });
 });
 
