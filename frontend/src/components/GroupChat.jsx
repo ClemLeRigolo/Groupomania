@@ -11,6 +11,18 @@ export function GroupChat({ group }) {
     const [messages, setMessages] = useState([]);
     const { token, mail } = useContext(AuthContext);
     const [newMessage, setNewMessage] = useState('');
+
+    const fetchMessages = useCallback(() => {
+        fetch(`${API_URL}/api/messages/${group.id}`, {
+            headers: {
+                'x-access-token': `${token}`
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            setMessages(data.data ? data.data : []);
+        });
+    }, [group.id, token]);
     
     useEffect(() => {
         fetchMessages();
@@ -27,18 +39,6 @@ export function GroupChat({ group }) {
         }
 
     });
-
-    const fetchMessages = useCallback(() => {
-        fetch(`${API_URL}/api/messages/${group.id}`, {
-            headers: {
-                'x-access-token': `${token}`
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            setMessages(data.data ? data.data : []);
-        });
-    }, [group.id, token]);
 
     const handleKeyDown = (event) => {
         if (event.keyCode === 13) {
