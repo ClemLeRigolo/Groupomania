@@ -155,5 +155,9 @@
         width: 90%;
         margin: 0 1%;
     }
+
+    svg {
+        margin-right: 0 !important;
+    }
     
 }
