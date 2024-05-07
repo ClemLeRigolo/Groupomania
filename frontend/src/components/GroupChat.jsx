@@ -24,7 +24,9 @@ export function GroupChat({ group }) {
         .then(response => response.json())
         .then(data => {
             setMessages(data.data ? data.data : []);
-            scrollMessages();
+            setTimeout(() => {
+                scrollMessages();
+              }, 10);
         });
     }, [group.id, token]);
 
