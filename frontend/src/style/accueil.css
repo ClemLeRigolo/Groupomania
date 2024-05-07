@@ -8,6 +8,17 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+.header .title {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.header .title img {
+    width: 30px;
+    margin-right: 10px;
+}
+
 .icons {
     display: flex;
     justify-content: flex-end;
