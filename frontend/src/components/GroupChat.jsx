@@ -1,23 +1,34 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useCallback } from 'react';
 import { AuthContext } from '../components/AuthContext';
-import { API_URL } from '../config';
 import '../style/chat.css';
 import { formatTimestamp } from '../utils/helpers.js';
-
+import { API_URL } from '../config';
+import io from 'socket.io-client';
+const socket = io(API_URL);
 
 export function GroupChat({ group }) {
+
     const [messages, setMessages] = useState([]);
     const { token, mail } = useContext(AuthContext);
     const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
         fetchMessages();
-        const interval = setInterval(fetchMessages, 5000);
 
-        return () => clearInterval(interval);
-    }, [group]);
+        // Ancienne méthode pour rafraîchir les messages
+        // const interval = setInterval(fetchMessages, 5000);
 
-    const fetchMessages = () => {
+        // return () => clearInterval(interval);
+    }, [group,fetchMessages]);
+
+    socket.on('new message', (data) => {
+        if (data.groupId === group.id && data.user !== mail){
+            fetchMessages();
+        }
+
+    });
+
+    const fetchMessages = useCallback(() => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
             headers: {
                 'x-access-token': `${token}`
@@ -27,7 +38,15 @@ export function GroupChat({ group }) {
         .then(data => {
             setMessages(data.data ? data.data : []);
         });
-    }
+    }, [group.id, token]);
+
+    const handleKeyDown = (event) => {
+        if (event.keyCode === 13) {
+          event.preventDefault(); // Empêche le comportement par défaut de la touche "Entrée" (par exemple, soumettre le formulaire)
+          if(newMessage === '') return;
+          handleNewMessage();
+        }
+      };
 
     const handleNewMessage = () => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
@@ -48,6 +67,12 @@ export function GroupChat({ group }) {
             }
             setMessages([...messages, messageToAdd]);
             setNewMessage('');
+
+            socket.emit('Message sent', {
+                user: mail,
+                groupId: group.id
+            });
+
         });
     }
     
@@ -63,8 +88,15 @@ export function GroupChat({ group }) {
                     </li>
                 ))}
             </ul>
-            <input id="message" type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} />
-            <button onClick={handleNewMessage}>Envoyer</button>
+            <div className="form_container">
+                <form className="form">
+                    <input type="text" className="form__field" placeholder="Envoyer un message" 
+                        value={newMessage} 
+                        onChange={(e) => setNewMessage(e.target.value)}
+                        onKeyDown={handleKeyDown}/>
+                    {/* <button type="button" onClick={handleNewMessage} class="btn btn--primary btn--inside uppercase">Envoyer</button> */}
+                </form>
+            </div>
         </fieldset>
     );
     }

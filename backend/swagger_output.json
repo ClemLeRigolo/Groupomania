@@ -55,12 +55,17 @@
                 "password": {
                   "type": "string",
                   "example": "1m02P@SsF0rt!"
+                },
+                "isAdmin": {
+                  "type": "boolean",
+                  "example": true
                 }
               },
               "required": [
                 "name",
                 "email",
-                "password"
+                "password",
+                "isAdmin"
               ]
             }
           }

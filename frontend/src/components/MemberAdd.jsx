@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { FaPlus } from "react-icons/fa";
+import { API_URL } from '../config';
+import io from 'socket.io-client';
+const socket = io(API_URL);
 
 export function MemberAdd({ users, onMemberAdd }) {
   const [selectedUser, setSelectedUser] = useState('');
@@ -12,6 +15,9 @@ export function MemberAdd({ users, onMemberAdd }) {
     const userToAdd = users.find(user => user.id == selectedUser);
     onMemberAdd(userToAdd);
     setSelectedUser('');
+    socket.emit('group member changed', {
+      user: userToAdd,
+    });
   };
 
   return (

@@ -15,6 +15,9 @@ export function formatTimestamp(timestamp) {
     } else {
       const options = { day: "numeric", month: "long", hour: "numeric", hour12: false, minute: "numeric" };
       const formattedDate = new Date(timestamp).toLocaleDateString("fr-FR", options);
-      return formattedDate;
+      if(formattedDate === "Invalid Date")
+        return "Envoi...";
+      else
+        return formattedDate;
     }
   }

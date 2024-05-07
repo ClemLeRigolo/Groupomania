@@ -3,6 +3,8 @@ import { MemberAdd } from './MemberAdd';
 import { MemberList } from './MemberList';
 import { AuthContext } from './AuthContext';
 import { API_URL } from '../config';
+import io from 'socket.io-client';
+const socket = io(API_URL);
 
 export function GroupEdit({ group, handleGroupDelete }) {
   const [users, setUsers] = useState([]);
@@ -33,6 +35,11 @@ export function GroupEdit({ group, handleGroupDelete }) {
             });
             });
   }, [group, token]);
+
+  socket.on('refresh memberlist', (data) => {
+    console.log('refresh memberlist',data);
+    //Rafraichir la liste des membres hein, puisque j'ai essayé mais ça la foutait mal
+  });
 
   const handleMembersChange = (member) => {
     fetch(`${API_URL}/api/mygroups/${group.id}/${member.id}`, {
@@ -67,7 +74,7 @@ export function GroupEdit({ group, handleGroupDelete }) {
   return (
     <fieldset className='edit-container'>
       <legend>{'Administration '}<span>{group.name}</span></legend>
-      <MemberAdd users={users} onMemberAdd={handleMembersChange} />
+      <MemberAdd group={group.id} users={users} onMemberAdd={handleMembersChange} />
       <h4>Liste des membres</h4>
       <MemberList members={members} onMemberDelete={handleMemberDelete} />
       <div className='group-actions'>
