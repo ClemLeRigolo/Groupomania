@@ -83,14 +83,14 @@ badges:
 
 
 # Job pour exposer l'API sur Scalingo
-# URL d'exposition de l'API : https://tpbackendhippoclem.osc-fr1.scalingo.io/
+# URL d'exposition de l'API : https://groupomania.osc-fr1.scalingo.io/
 scalingo:
   stage: deploy
   tags:
     - docker
   variables:
     # SCALINGO_API_TOKEN # variable à ne pas définir en clair ici (cf instructions à la fin du .gitlab-ci.yml ci-dessous)
-    SCALINGO_APP_NAME: tpbackendhippoclem # le nom de votre appli chez scalingo
+    SCALINGO_APP_NAME: groupomania # le nom de votre appli chez scalingo
     SCALINGO_REGION: osc-fr1 # l'instance de scalingo sur laquelle votre appli est déployée
     GIT_DEPTH: 0
     PROJECT_DIR: backend # Le répertoire dans le dépôt où est le backend
