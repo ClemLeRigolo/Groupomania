@@ -52,18 +52,23 @@ module.exports = {
   async updateUser (req, res) {
     // #swagger.tags = ['Users']
     // #swagger.summary = 'Mettre à jour les informations de l utilisateur (réservé à un utilisateur administrateur)'
-    // #swagger.parameters['obj'] = { in: 'body', schema: { $name: 'John Doe', $email: 'John.Doe@acme.com', $password: '1m02P@SsF0rt!' }}
+    // #swagger.parameters['obj'] = { in: 'body', schema: { $name: 'John Doe', $email: 'John.Doe@acme.com', $password: '1m02P@SsF0rt!', $isAdmin: true }}
     const userModified = {};
-    for (const field of ['name', 'email', 'password']) {
+    for (const field of ['name', 'email', 'password', 'isAdmin']) {
       if (has(req.body, field)) {
         if (field === 'password') {
           userModified.passhash = await bcrypt.hash(req.body.password, 2);
+        } else if (field === 'isAdmin') {
+          if (typeof req.body.isAdmin !== 'boolean') {
+            throw new CodeError('isAdmin must be a boolean', status.BAD_REQUEST);
+          }
+          userModified[field] = req.body[field];
         } else {
           userModified[field] = req.body[field];
         }
       }
     }
-    if (Object.keys(userModified).length === 0) throw new CodeError('You must specify the name, email or password', status.BAD_REQUEST);
+    if (Object.keys(userModified).length === 0) throw new CodeError('You must specify the name, email, password or isAdmin', status.BAD_REQUEST);
     await userModel.update(userModified, { where: { id: req.params.id } });
     res.json({ status: true, message: 'User updated' });
   },

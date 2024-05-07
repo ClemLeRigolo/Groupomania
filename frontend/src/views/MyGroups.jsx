@@ -6,8 +6,9 @@ import { GroupEdit } from '../components/GroupEdit';
 import { API_URL } from '../config';
 import { GroupChat } from '../components/GroupChat';
 import '../style/myGroups.css'
+import { AdminPage } from '../components/AdminPage';
 
-export function MyGroups() {
+export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   const [userGroups, setUserGroups] = useState([]);
   const [adminGroups, setAdminGroups] = useState([]);
   const { token } = useContext(AuthContext); // Utilisez le contexte pour obtenir le token
@@ -17,12 +18,14 @@ export function MyGroups() {
   const handleEdit = (group) => {
     setEditingGroup(group);
     setSelectedGroup(null);
+    setAdminPageOpen(false);
   };
 
   const handleOpenGroup = (group) => {
     setEditingGroup(null);
     setSelectedGroup(group);
-  }
+    setAdminPageOpen(false);
+  };
 
   useEffect(() => {
     setUserGroups([])
@@ -72,6 +75,8 @@ export function MyGroups() {
       });
   }
 
+  console.log(adminPageOpen)
+
   return (
     <div className='app-container'>
       <fieldset className='groups-container'>
@@ -86,8 +91,9 @@ export function MyGroups() {
         </div>
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>
-        {editingGroup && <GroupEdit group={editingGroup} handleGroupDelete={handleGroupDelete} />}
-        {selectedGroup && <GroupChat group={selectedGroup} />}
+        {editingGroup && !adminPageOpen && <GroupEdit group={editingGroup} handleGroupDelete={handleGroupDelete} />}
+        {selectedGroup && !adminPageOpen && <GroupChat group={selectedGroup} />}
+        {adminPageOpen && <AdminPage />}
     </div>
   );
 }

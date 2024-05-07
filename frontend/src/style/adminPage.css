@@ -1,0 +1,105 @@
+.admin-container {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    height: 90%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    overflow: scroll;
+}
+
+.admin-container legend {
+    font-weight: bold;
+}
+
+.admin-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-container th {
+    background-color: #f2f2f2;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.admin-container td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.button-case {
+    border: none !important;
+}
+
+.case-admin {
+    text-align: center;
+}
+
+.update-btn {
+    background-color: #008437;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all ease-in-out 0.3s;
+}
+
+.update-btn svg {
+    margin-right: 5px;
+}
+
+.update-btn:hover {
+    opacity: 0.8;
+}
+
+.delete-btn {
+    background-color: #ff0000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all ease-in-out 0.3s;
+}
+
+.delete-btn svg {
+    margin-right: 5px;
+}
+
+.delete-btn:hover {
+    background-color: #ff4d4d;
+}
+
+.edit-user {
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-user label {
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+}
+
+.edit-user input {
+    padding: 5px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.edit-user select {
+    padding: 5px;
+    margin: 5px 0;
+    margin-bottom: 15px;
+}

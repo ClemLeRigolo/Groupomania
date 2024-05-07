@@ -11,8 +11,11 @@
 }
 
 .info-user span {
-    margin-right: 10px;
     font-weight: bold;
+}
+
+.info-user span:last-child {
+    margin-right: 10px;
 }
 
 .interface {
