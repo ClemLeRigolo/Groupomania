@@ -61,7 +61,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   }, [token]); // Ajoutez token comme dépendance pour que fetchGroups se déclenche à nouveau lorsque le token change
 
   const openDefaultGroup = () => {
-    if (selectedGroup) {
+    if (selectedGroup || !defaultGroup) {
       return true;
     }
     if (lastOpenedGroupId) {
