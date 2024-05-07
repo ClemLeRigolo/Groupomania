@@ -5,6 +5,7 @@ import { CreateGroup } from '../components/CreateGroup';
 import { GroupEdit } from '../components/GroupEdit';
 import { API_URL } from '../config';
 import { GroupChat } from '../components/GroupChat';
+import { UserList } from '../components/UserList';
 import '../style/myGroups.css'
 import { AdminPage } from '../components/AdminPage';
 import { IoIosArrowBack } from "react-icons/io";
@@ -163,6 +164,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
         </fieldset>
         {editingGroup && !adminPageOpen && <GroupEdit group={editingGroup} handleGroupDelete={() => handleGroupDelete(editingGroup)} />}
         {selectedGroup && !adminPageOpen && <GroupChat group={selectedGroup} />}
+        {selectedGroup && !adminPageOpen && <UserList group={selectedGroup} />}
         {adminPageOpen && <AdminPage />}
     </div>
   );

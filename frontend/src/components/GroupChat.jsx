@@ -97,26 +97,38 @@ export function GroupChat({ group }) {
     }
     
     return (
-        <fieldset className='chat-container'>
-            <legend>{'Discussion sur le groupe '}<span>{group.name}</span></legend>
-            <ul id="chat" ref={messagesEndRef}>
-                {messages.map((message, index) => (
-                    <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} >
-                            <span className='message-author'>{message.user.email !== mail && message.user.name.split(' ')[0]}</span>
-                            <span className='message-content'>{message.content}</span>
-                            <span className='message-date'>{formatTimestamp(message.createdAt)}</span>
-                    </li>
-                ))}
-            </ul>
-            <div className="form_container">
-                <form className="form">
-                    <input id="message" type="text" className="form__field" placeholder="Envoyer un message" 
-                        value={newMessage} 
-                        onChange={(e) => setNewMessage(e.target.value)}
-                        onKeyDown={handleKeyDown}/>
-                    <button type="button" onClick={handleNewMessage} className="btn btn--primary btn--inside uppercase"><IoSend /></button>
-                </form>
-            </div>
-        </fieldset>
+        // <div className='group-messaging'>
+            <fieldset className='chat-container'>
+                <legend>{'Discussion sur le groupe '}<span>{group.name}</span></legend>
+                <ul id="chat" ref={messagesEndRef}>
+                    {messages.map((message, index) => (
+                        <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} >
+                                <span className='message-author'>{message.user.email !== mail && message.user.name.split(' ')[0]}</span>
+                                <span className='message-content'>{message.content}</span>
+                                <span className='message-date'>{formatTimestamp(message.createdAt)}</span>
+                        </li>
+                    ))}
+                </ul>
+                <div className="form_container">
+                    <form className="form">
+                        <input id="message" type="text" className="form__field" placeholder="Envoyer un message" 
+                            value={newMessage} 
+                            onChange={(e) => setNewMessage(e.target.value)}
+                            onKeyDown={handleKeyDown}/>
+                        <button type="button" onClick={handleNewMessage} className="btn btn--primary btn--inside uppercase"><IoSend /></button>
+                    </form>
+                </div>
+            </fieldset>
+            // {/* <fieldset className='users-container'>
+            //     <legend>Membres du groupe</legend>
+            //     <ul>
+            //         {console.log(group)
+            //          {group.users.map((user, index) => (
+            //             <li key={index}>{user.email}</li>
+            //         ))} }
+            //     </ul>
+            // </fieldset> */}
+        /* </div> */
+
     );
     }
