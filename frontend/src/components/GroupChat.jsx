@@ -99,7 +99,7 @@ export function GroupChat({ group }) {
             </ul>
             <div className="form_container">
                 <form className="form">
-                    <input type="text" className="form__field" placeholder="Envoyer un message" 
+                    <input id="message" type="text" className="form__field" placeholder="Envoyer un message" 
                         value={newMessage} 
                         onChange={(e) => setNewMessage(e.target.value)}
                         onKeyDown={handleKeyDown}/>
