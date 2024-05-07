@@ -5,7 +5,6 @@ import '../style/accueil.css';
 import { MdLogout } from "react-icons/md";
 import { FaUser } from "react-icons/fa";
 import { MdAdminPanelSettings } from "react-icons/md";
-import logo from '../../public/groupomania.png';
 import { API_URL } from '../config';
 import io from 'socket.io-client';
 let socket = io(API_URL);
