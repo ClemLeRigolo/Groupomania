@@ -2,6 +2,9 @@ import { useContext, useState } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { MyGroups } from './MyGroups';
 import '../style/accueil.css';
+import { MdLogout } from "react-icons/md";
+import { FaUser } from "react-icons/fa";
+import { MdAdminPanelSettings } from "react-icons/md";
 
 export function Accueil() {
   const { mail, isAdmin } = useContext(AuthContext);
@@ -14,8 +17,21 @@ export function Accueil() {
 
   return (
     <div className='accueil-container'>
-      <div className='info-user'>
-        {isAdmin ? <><span onClick={() => setAdminPageOpen(!adminPageOpen)}>Administration |</span><p>{mail} |</p><span onClick={handleLogout}>[Se déconnecter]</span></> : <><p>{mail} |</p><span onClick={handleLogout}>[Se déconnecter]</span></>}
+      <div className='header'>
+        <div className='title'>
+          <h1>Groupomania</h1>
+        </div>
+        <div className='icons'>
+          {isAdmin && (
+            <span className='admin-btn' onClick={() => setAdminPageOpen(!adminPageOpen)}><MdAdminPanelSettings /> Administration</span>
+          )}
+          <div className='info-user'>
+             <FaUser /> {mail}
+          </div>
+          <div className='logout' onClick={handleLogout}>
+            <MdLogout />
+          </div>
+        </div>
       </div>
       <div className='interface'><MyGroups adminPageOpen={adminPageOpen} setAdminPageOpen={setAdminPageOpen} /></div>
     </div>
