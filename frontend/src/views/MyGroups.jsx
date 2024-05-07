@@ -7,6 +7,7 @@ import { API_URL } from '../config';
 import { GroupChat } from '../components/GroupChat';
 import '../style/myGroups.css'
 import { AdminPage } from '../components/AdminPage';
+import { IoIosArrowBack } from "react-icons/io";
 
 export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   const [userGroups, setUserGroups] = useState([]);
@@ -75,10 +76,15 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
       });
   }
 
-  console.log(adminPageOpen)
+  const handleBack = () => {
+    setEditingGroup(null);
+    setSelectedGroup(null);
+    setAdminPageOpen(false);
+  };
 
   return (
     <div className='app-container'>
+      <button className={`back-button ${(editingGroup || selectedGroup || adminPageOpen) ? 'active' : ''}`} onClick={handleBack}><IoIosArrowBack /></button>
       <fieldset className={`groups-container ${(!editingGroup && !selectedGroup && !adminPageOpen) ? 'active' : ''}`}>
         <legend>Mes groupes</legend>
         <div className='groups-list'>

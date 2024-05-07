@@ -202,6 +202,10 @@
     opacity: 0.8;
   }
 
+  .back-button {
+    display: none;
+  }
+
 @media screen and (max-width: 768px) {
     .app-container {
       margin: 0;
@@ -226,5 +230,19 @@
 
     .edit-container ul {
       padding-top: 10px;
+    }
+
+    .back-button {
+      position: fixed;
+      top: 15%;
+      left: 5%;
+      background-color: rgba(255, 255, 255, 0.6);
+      color: black;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 100%;
+      font-size: 20px;
+      font-weight: bold;
+      z-index: 5;
     }
 }
