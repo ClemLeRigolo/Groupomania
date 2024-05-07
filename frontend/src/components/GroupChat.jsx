@@ -78,7 +78,8 @@ export function GroupChat({ group }) {
                 content: newMessage,
                 user: {
                     email: mail
-                }
+                },
+                createdAt: new Date()
             }
             setMessages([...messages, messageToAdd]);
             setNewMessage('');
@@ -87,7 +88,10 @@ export function GroupChat({ group }) {
                 user: mail,
                 groupId: group.id
             });
-            scrollMessages();
+
+            setTimeout(() => {
+                scrollMessages();
+              }, 10);
 
         });
     }
