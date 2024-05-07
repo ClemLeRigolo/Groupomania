@@ -1,2 +1,2 @@
 // config.js
-export const API_URL = 'https://groupomania.osc-fr1.scalingo.io';
+export const API_URL = 'http://localhost:3000';

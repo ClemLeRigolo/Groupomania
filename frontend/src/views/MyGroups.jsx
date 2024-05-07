@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useCallback } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import { GroupList } from '../components/GroupList';
 import { CreateGroup } from '../components/CreateGroup';
@@ -8,11 +8,13 @@ import { GroupChat } from '../components/GroupChat';
 import '../style/myGroups.css'
 import { AdminPage } from '../components/AdminPage';
 import { IoIosArrowBack } from "react-icons/io";
+import io from 'socket.io-client';
+let socket;
 
 export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   const [userGroups, setUserGroups] = useState([]);
   const [adminGroups, setAdminGroups] = useState([]);
-  const { token } = useContext(AuthContext); // Utilisez le contexte pour obtenir le token
+  const { token, mail } = useContext(AuthContext); // Utilisez le contexte pour obtenir le token
   const [editingGroup, setEditingGroup] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
 
@@ -28,9 +30,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     setAdminPageOpen(false);
   };
 
-  useEffect(() => {
-    setUserGroups([])
-    setAdminGroups([])
+  const fetchGroups = useCallback(() => {
     fetch(`${API_URL}/api/groupsmember`, {
       headers: {
         'x-access-token': `${token}` // Passez le token dans les headers
@@ -46,7 +46,37 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     })
       .then(response => response.json())
       .then(data => setAdminGroups(data.data));
-  }, [token]); // Ajoutez token comme dépendance pour que useEffect se déclenche à nouveau lorsque le token change
+
+  }, [token]); // Ajoutez token comme dépendance pour que fetchGroups se déclenche à nouveau lorsque le token change
+
+  useEffect(() => {
+    setUserGroups([])
+    setAdminGroups([])
+    fetchGroups();
+
+    socket = io(API_URL); // Remplacez par l'URL de votre serveur
+
+    socket.on('new group', (data) => {
+      console.log('New group', data);
+      fetchGroups();
+    });
+
+    socket.on('group removed', (data) => {
+      console.log('Group removed', data);
+      fetchGroups();
+    });
+
+    socket.on('new member list', (data) => {
+      console.log('New member list', data);
+      if (data.member.email === mail) {
+        fetchGroups();
+      }
+    });
+
+    return () => {
+      socket.disconnect();
+    };
+  }, [token,fetchGroups]); // Ajoutez token comme dépendance pour que useEffect se déclenche à nouveau lorsque le token change
 
   const handleNewGroupCreate = (name) => {
     fetch(`${API_URL}/api/mygroups`, {
@@ -59,6 +89,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     })
       .then(response => response.json())
       .then(data => {
+        socket.emit('group added', data.data);
         setAdminGroups([...adminGroups, data.data]);
       });
   };
@@ -71,6 +102,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
       }
     })
       .then(() => {
+        socket.emit('group deleted', group);
         setAdminGroups(adminGroups.filter(g => g.id !== group.id));
         setEditingGroup(null);
       });
@@ -97,7 +129,7 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
         </div>
         <CreateGroup onGroupCreate={handleNewGroupCreate} />
         </fieldset>
-        {editingGroup && !adminPageOpen && <GroupEdit group={editingGroup} handleGroupDelete={handleGroupDelete} />}
+        {editingGroup && !adminPageOpen && <GroupEdit group={editingGroup} handleGroupDelete={() => handleGroupDelete(editingGroup)} />}
         {selectedGroup && !adminPageOpen && <GroupChat group={selectedGroup} />}
         {adminPageOpen && <AdminPage />}
     </div>
