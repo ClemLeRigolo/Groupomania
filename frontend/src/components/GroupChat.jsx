@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext, useCallback } from 'react';
+import { useState, useEffect, useContext, useCallback, useRef  } from 'react';
 import { AuthContext } from '../components/AuthContext';
 import '../style/chat.css';
 import { formatTimestamp } from '../utils/helpers.js';
@@ -12,6 +12,8 @@ export function GroupChat({ group }) {
     const { token, mail } = useContext(AuthContext);
     const [newMessage, setNewMessage] = useState('');
 
+    const messagesEndRef = useRef(null);
+
     const fetchMessages = useCallback(() => {
         fetch(`${API_URL}/api/messages/${group.id}`, {
             headers: {
@@ -21,8 +23,13 @@ export function GroupChat({ group }) {
         .then(response => response.json())
         .then(data => {
             setMessages(data.data ? data.data : []);
+            scrollMessages();
         });
     }, [group.id, token]);
+
+    const scrollMessages = () => {
+        messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight;
+    }
     
     useEffect(() => {
         fetchMessages();
@@ -72,6 +79,7 @@ export function GroupChat({ group }) {
                 user: mail,
                 groupId: group.id
             });
+            scrollMessages();
 
         });
     }
@@ -79,7 +87,7 @@ export function GroupChat({ group }) {
     return (
         <fieldset className='chat-container'>
             <legend>{'Discussion sur le groupe '}<span>{group.name}</span></legend>
-            <ul id="chat">
+            <ul id="chat" ref={messagesEndRef}>
                 {messages.map((message, index) => (
                     <li key={index} className={message.user.email === mail ? 'my-message' : 'other-message'} >
                             <span className='message-author'>{message.user.email !== mail && message.user.name.split(' ')[0]}</span>
