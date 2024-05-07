@@ -29,7 +29,7 @@ io.on('connection', (socket) => {
   socket.on('group member changed', (data) => {
     socket.broadcast.emit('refresh memberlist', data);
   });
-  socket.on('disconnected user', () => {
+  socket.on('disconnected user', (data) => {
     console.log('L utilisateur ', data,' s est déconnecté');
   });
 });

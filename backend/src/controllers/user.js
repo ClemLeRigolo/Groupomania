@@ -29,8 +29,6 @@ module.exports = {
         res.json({ status: true, message: 'Login/Password ok', token, name: user.name, isAdmin: user.isAdmin ? true : false});
         return;
       }
-      io.emit('Utilisateur connecteyy', data);
-      console.log('Utilisateur connecteyy');
     }
     res.status(status.FORBIDDEN).json({ status: false, message: 'Wrong email/password' });
   },
