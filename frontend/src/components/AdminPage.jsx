@@ -11,6 +11,16 @@ export function AdminPage() {
     const [users, setUsers] = useState([]);
     const [editingUser, setEditingUser] = useState(null);
     const [isEditing, setIsEditing] = useState(false);
+    const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
+    useEffect(() => {
+        const checkScreenSize = () => {
+          setIsSmallScreen(window.innerWidth < 768);
+        };
+      
+        window.addEventListener('resize', checkScreenSize);
+      
+        return () => window.removeEventListener('resize', checkScreenSize);
+      }, []);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -137,10 +147,14 @@ export function AdminPage() {
                 <td>{user.email}</td>
                 <td className='case-admin'>{user.isAdmin ? 'Yes' : 'No'}</td>
                 <td className='button-case'>
-                    <button className='update-btn' onClick={() => handleUpdate(user.id)}><FaEdit /> Modifier</button>
+                    <button className='update-btn' onClick={() => handleUpdate(user.id)}>
+                        <FaEdit /> {isSmallScreen ? '' : 'Modifier'}
+                    </button>
                 </td>
                 <td className='button-case'>
-                    <button className='delete-btn' onClick={() => handleDelete(user.id)}><MdDelete /> Supprimer</button>
+                    <button className='delete-btn' onClick={() => handleDelete(user.id)}>
+                        <MdDelete /> {isSmallScreen ? '' : 'Supprimer'}
+                    </button>
                 </td>
                 </tr>
             ))}

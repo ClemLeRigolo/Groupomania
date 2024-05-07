@@ -123,7 +123,10 @@ header {- Alice@aol.fr | [Se déconnecter] }
 
 #### Version mobile
 
-<img src="images/groups_mobile.png" width="20%" height="20%">
+| Vue groupes | Vue admin utilisateurs |
+|:---:|:---:|
+| <img src="images/groups_mobile.png" width="40%" height="20%">| <img src="images/usersManagement_mobile.png" width="100%"> |
+
 
 ### API mise en place
 

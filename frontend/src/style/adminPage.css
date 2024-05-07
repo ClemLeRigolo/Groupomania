@@ -139,11 +139,21 @@
     }
 
     .admin-container td {
-        width: 10%;
+
+        padding: 0;
+        padding-top: 5%;
+        border: none;
+        max-width: 70vw;
+        padding-left: 5px;
+    }
+
+    .admin-container table{
+        width: max-content;
     }
 
     .modal {
         width: 90%;
         margin: 0 1%;
     }
+    
 }
