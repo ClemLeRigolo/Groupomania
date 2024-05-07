@@ -21,6 +21,7 @@ body {
 @media screen and (max-width: 768px) {
   .log-container {
     flex-direction: column;
+    justify-content: space-around;
   }
   
 }
