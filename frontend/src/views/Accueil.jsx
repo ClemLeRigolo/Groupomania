@@ -19,7 +19,7 @@ export function Accueil() {
     <div className='accueil-container'>
       <div className='header'>
         <div className='title'>
-          <img src='../public/groupomania.png'/><h1> Groupomania</h1>
+          <img src='/groupomania.png'/><h1> Groupomania</h1>
         </div>
         <div className='icons'>
           {isAdmin && (
