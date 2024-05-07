@@ -1,6 +1,11 @@
 .chat-container{
     width: 70%;
+    height: 90%;
     position: relative;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+    padding: 10px;
 }
 
 .form_container{
