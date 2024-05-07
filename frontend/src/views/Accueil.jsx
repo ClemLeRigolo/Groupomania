@@ -9,6 +9,7 @@ import logo from '../../public/groupomania.png';
 import { API_URL } from '../config';
 import io from 'socket.io-client';
 let socket = io(API_URL);
+import logo from 'https://groupomania.osc-fr1.scalingo.io/frontend/groupomania.png';
 
 export function Accueil() {
   const { mail, isAdmin, user } = useContext(AuthContext);

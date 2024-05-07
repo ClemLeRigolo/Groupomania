@@ -19,6 +19,8 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   const [editingGroup, setEditingGroup] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
   const [connectedUsers, setConnectedUsers] = useState([]);
+  const [lastOpenedGroupId, setLastOpenedGroupId] = useState(localStorage.getItem('lastOpenedGroupId'));
+  const [defaultGroup, setDefaultGroup] = useState(null);
 
   const handleEdit = (group) => {
     setEditingGroup(group);
@@ -30,10 +32,12 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     setEditingGroup(null);
     setSelectedGroup(group);
     setAdminPageOpen(false);
+    localStorage.setItem('lastOpenedGroupId', group.id);
+    setLastOpenedGroupId(group.id);
   };
 
-  const fetchGroups = useCallback(() => {
-    fetch(`${API_URL}/api/groupsmember`, {
+  const fetchGroups = useCallback(async () => {
+    await fetch(`${API_URL}/api/groupsmember`, {
       headers: {
         'x-access-token': `${token}` // Passez le token dans les headers
       }
@@ -41,15 +45,39 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
       .then(response => response.json())
       .then(data => setUserGroups(data.data));
 
-    fetch(`${API_URL}/api/mygroups`, {
+    await fetch(`${API_URL}/api/mygroups`, {
       headers: {
         'x-access-token': `${token}` // Passez le token dans les headers
       }
     })
       .then(response => response.json())
-      .then(data => setAdminGroups(data.data));
-
+      .then(data => {
+        setAdminGroups(data.data);
+        if (data.data.length > 0) {
+          setDefaultGroup(data.data[0]);
+        }
+      }
+        );
   }, [token]); // Ajoutez token comme dépendance pour que fetchGroups se déclenche à nouveau lorsque le token change
+
+  const openDefaultGroup = () => {
+    if (selectedGroup) {
+      return true;
+    }
+    if (lastOpenedGroupId) {
+      const lastOpenedGroup = userGroups.find(group => group.id == lastOpenedGroupId);
+
+      if (lastOpenedGroup) {
+        setSelectedGroup(lastOpenedGroup);
+      } else {
+        setSelectedGroup(defaultGroup);
+      }
+    } else {
+      setSelectedGroup(defaultGroup);
+    }
+
+    return selectedGroup !== null;
+  }
 
   useEffect(() => {
     setUserGroups([])
@@ -122,6 +150,10 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
     setSelectedGroup(null);
     setAdminPageOpen(false);
   };
+
+  if (!selectedGroup && userGroups.length > 0 && !editingGroup && !adminPageOpen) {
+    openDefaultGroup();
+  }
 
   return (
     <div className='app-container'>
