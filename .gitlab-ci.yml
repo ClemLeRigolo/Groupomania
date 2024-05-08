@@ -51,7 +51,7 @@ test-frontend:
   stage: test
   tags:
     - docker
-  image: node
+  image: cypress/base:13.8.1
   script:
     - cd frontend
     - npm install
