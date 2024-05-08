@@ -25,7 +25,8 @@ const connectedUsers = [];
 io.on('connection', (socket) => {
   socket.on('connected user', (data) => {
     console.info('L utilisateur ', data, ' s est connecté');
-    connectedUsers.push(data);
+    if (!connectedUsers.includes(data))
+      connectedUsers.push(data);
     socket.broadcast.emit('connected users changed', connectedUsers);
   });
   socket.on('disconnected user', (data) => {

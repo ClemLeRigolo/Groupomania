@@ -15,6 +15,7 @@ export function Accueil() {
 
   const handleLogout = () => {
     console.log('Déconnexion');
+    console.log('Déconnexion de l\'utilisateur', mail);
     socket.emit('disconnected user', mail);
     localStorage.removeItem('token');
     window.location.reload();
