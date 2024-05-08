@@ -123,9 +123,19 @@ header {- Alice@aol.fr | [Se déconnecter] }
 
 #### Version mobile
 
+Du responsive a été mis en place pour que l'application soit par exemple utilisable sur mobile. Les éléments de navigation du header ont été déplacés dans le footer et un bouton de retour permettant de revenir aux groupes dans n'importe quelle autre vue a été ajouté.
+
+| Vue login | Vue admin groupe |
+|:---:|:---:|
+| <img src="images/login_mobile.png" width="100%" height="50%"> | <img src="images/groupManagement_mobile.png" width="100%" height="50%"> 
+
 | Vue groupes | Vue admin utilisateurs |
 |:---:|:---:|
 | <img src="images/groups_mobile.png" width="40%" height="20%">| <img src="images/usersManagement_mobile.png" width="100%"> |
+
+| Vue chat |
+|:---:|
+| <img src="images/groupChat_mobile.png" width="100%" height="50%"> |
 
 
 ### API mise en place
