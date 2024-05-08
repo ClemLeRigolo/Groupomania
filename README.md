@@ -149,7 +149,7 @@ Ou en local à l'adresse suivante : [http://localhost:3000/doc/](http://localhos
 
 Côté frontend nous avons essayé de découper au maximum notre code en composant afin qu'il soit plus clair et que certains bouts soient réutilisables si besoin. Nous avons 4 vues avec accueil, Login, MyGroups et Register et 10 composants. Pour la liste des groups nous avons par exemple dans MyGroups deux GroupList composées elles mêmes de plusieurs GroupItems, ainsi qu'un CreateGroup. De même pour la page de gestion des groupes qui a différents composants pour l'ajout et la suppression des membres.
 
-![Composants](frontend_Diagram.png)
+![Composants](images/frontend_Diagram.png)
 
 ### Backend
 
