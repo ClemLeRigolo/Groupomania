@@ -127,15 +127,15 @@ Du responsive a été mis en place pour que l'application soit par exemple utili
 
 | Vue login | Vue admin groupe |
 |:---:|:---:|
-| <img src="images/login_mobile.png" width="100%" height="50%"> | <img src="images/groupManagement_mobile.png" width="100%" height="50%"> 
+| <img src="images/login_mobile.png" width="40%" height="20%"> | <img src="images/groupManagement_mobile.png" width="40%" height="20%"> 
 
 | Vue groupes | Vue admin utilisateurs |
 |:---:|:---:|
-| <img src="images/groups_mobile.png" width="40%" height="20%">| <img src="images/usersManagement_mobile.png" width="100%"> |
+| <img src="images/groups_mobile.png" width="40%" height="20%">| <img src="images/usersManagement_mobile.png" width="40%" height="20%"> |
 
 | Vue chat |
 |:---:|
-| <img src="images/groupChat_mobile.png" width="100%" height="50%"> |
+| <img src="images/groupChat_mobile.png" width="40%" height="20%"> |
 
 
 ### API mise en place
