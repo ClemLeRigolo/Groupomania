@@ -247,7 +247,7 @@ Nous avons également mis en place un vérification avec SonarQube pour vérifie
 1. Lancer le backend : `cd backend && npm run startdev`
 2. Lancer le frontend : `cd frontend && npm run dev`
 
-Se rendre sur `http://localhost:5173a` pour accéder à l'application.
+Se rendre sur `http://localhost:5173` pour accéder à l'application.
 
 ## Version en ligne
 
