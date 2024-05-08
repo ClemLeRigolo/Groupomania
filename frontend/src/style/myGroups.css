@@ -245,4 +245,8 @@
       font-weight: bold;
       z-index: 5;
     }
+
+    .users-container {
+      display: none;
+    }
 }

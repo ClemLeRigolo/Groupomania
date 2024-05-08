@@ -31,7 +31,8 @@ export function GroupChat({ group }) {
     }, [group.id, token]);
 
     const scrollMessages = () => {
-        messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight;
+        if (messagesEndRef.current)
+            messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight;
     }
     
     useEffect(() => {

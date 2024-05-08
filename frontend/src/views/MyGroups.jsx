@@ -146,12 +146,13 @@ export function MyGroups({adminPageOpen, setAdminPageOpen}) {
   }
 
   const handleBack = () => {
+    console.log("back")
     setEditingGroup(null);
     setSelectedGroup(null);
     setAdminPageOpen(false);
   };
 
-  if (!selectedGroup && userGroups.length > 0 && !editingGroup && !adminPageOpen) {
+  if (!selectedGroup && userGroups.length > 0 && !editingGroup && !adminPageOpen && window.innerWidth > 768) {
     openDefaultGroup();
   }
 
